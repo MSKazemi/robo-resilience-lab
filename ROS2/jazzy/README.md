@@ -83,11 +83,11 @@ No working Kubernetes setup is provided by this container-only migration. The fi
 
 | Added to the image | Exact version and source | License |
 |---|---|---|
-| Probe `/opt/ros/jazzy/lib/libros2_pulse.so` and `/opt/ros/jazzy/lib/ros2_pulse/pulse-check` | apt `ros-jazzy-ros2-pulse=0.5.0-1noble.20260914.160740`, main `packages.ros.org/ros2` repository | Apache-2.0 |
+| Probe `/opt/ros/jazzy/lib/libros2_pulse.so` and `/opt/ros/jazzy/lib/ros2_pulse/pulse-check` | apt `ros-jazzy-ros2-pulse=0.7.0-1noble.20261105.090619`, main `packages.ros.org/ros2` repository | Apache-2.0 |
 | `/opt/pulse-export/bin/pulse-export` (Prometheus `/metrics` over the probe's logs) | PyPI `ros2-pulse-top==0.6.1`, wheel sha256 `3a5cf388e836029fd82d416d4f81c348f0371a2c7e9a8e4e279607448610075a`, `--no-deps` venv | Apache-2.0 |
 | `python3-venv`, only to hold that venv | Ubuntu noble `3.12.3-0ubuntu2.1` | Python (PSF) |
 
-**How the versions were resolved (2026-10-28).** rosdistro `jazzy/distribution.yaml` releases ros2_pulse `0.7.0-1`, but that build (`0.7.0-1noble.20261021.153920`) is still only in `ros2-testing`. The main repository's noble index, which this image already uses for every other ROS package, lists `0.5.0-1noble.20260914.160740`, so that is the pin. Everything the pilot uses (the probe, jsonl output, `pulse-check` and its exit codes) exists in 0.5.0, and pulse-export 0.6.1 (the latest `ros2-pulse-top` on PyPI) reads 0.5.0 logs. After the next Jazzy sync the main index will list only the new build and this pin will stop installing; then update `ROS2_PULSE_VERSION` in the Dockerfile from `apt-cache policy ros-jazzy-ros2-pulse` (the `demo_nodes_cpp` pin may need the same refresh). pulse-export is stdlib only; the wheel's `textual` dependency is for the `pulse-top` terminal UI, which is removed from the venv.
+**How the versions were resolved (2026-11-28).** The Jazzy sync of 2026-11-05 moved ros2_pulse `0.7.0-1` into the main `packages.ros.org/ros2` repository and removed `0.5.0-1` from its noble index, so the old pin stopped installing. The main index now lists `0.7.0-1noble.20261105.090619` (amd64; the arm64 build of the same release is `0.7.0-1noble.20261105.194030`), and the same sync rebuilt `demo_nodes_cpp` as `0.33.11-1noble.20261105.092654`, so both pins moved together. pulse-export 0.6.1 (`ros2-pulse-top`, kept as is) reads 0.7.0 logs and keeps its old default port, so nothing else in the pilot changes. On the next sync the main index will again list only the new builds; then update both pins from `apt-cache policy ros-jazzy-ros2-pulse ros-jazzy-demo-nodes-cpp`. pulse-export is stdlib only; the wheel's `textual` dependency is for the `pulse-top` terminal UI, which is removed from the venv.
 
 The probe is configured per process with four variables, used in both the CI check and the manifest:
 
@@ -199,8 +199,8 @@ Agreement within about one message per window boundary supports using the probe 
 | Base image | `docker.io/library/ros:jazzy-ros-base-noble` with fixed `sha256` index in Dockerfile | Digest recorded in source, image pull/build verified by CI when green |
 | Repository-built image | `ros-jazzy-with-stress-ng:sha-475988ae383e361ebbc60c1c6e0614ecd93694d1` | Published and smoke-tested in [run 38228962264](https://github.com/MSKazemi/robo-resilience-lab/actions/runs/38228962264); digest recorded above; public pull access not yet independently checked |
 | Architectures | `linux/amd64` | CI-covered when green; arm64 not validated |
-| Additional apt packages | `ros-jazzy-demo-nodes-cpp=0.33.11-1noble.20260920.235420`, `stress-ng=0.17.06-1build1` | Direct package versions pinned from the successful 2026-10-12 CI installation; **transitive dependency versions are not locked** |
-| ros2_pulse pilot packages | `ros-jazzy-ros2-pulse=0.5.0-1noble.20260914.160740`, `python3-venv=3.12.3-0ubuntu2.1`, PyPI `ros2-pulse-top==0.6.1` (wheel sha256 pinned, `--no-deps`) | Resolved from the package indexes on 2026-10-28; built and tested on amd64 in the PR's CI; **transitive apt versions are not locked** |
+| Additional apt packages | `ros-jazzy-demo-nodes-cpp=0.33.11-1noble.20261105.092654`, `stress-ng=0.17.06-1build1` | Direct package versions pinned from the successful 2026-10-12 CI installation; **transitive dependency versions are not locked** |
+| ros2_pulse pilot packages | `ros-jazzy-ros2-pulse=0.7.0-1noble.20261105.090619`, `python3-venv=3.12.3-0ubuntu2.1`, PyPI `ros2-pulse-top==0.6.1` (wheel sha256 pinned, `--no-deps`) | Resolved from the package indexes on 2026-10-28; built and tested on amd64 in the PR's CI; **transitive apt versions are not locked** |
 | Full Kubernetes environment | Legacy Kubernetes 1.29 / Weave Net | **Not modernized or tested** in this PR |
 | Lyrical profile | Ubuntu 26.04 platform | Deferred; no claim of support |
 

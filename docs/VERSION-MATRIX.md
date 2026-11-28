@@ -21,9 +21,9 @@ Do not mix pins across stacks. The Jazzy image is **not** referenced by the Foxy
 | Component | Pinned value | Where | Evidence recorded in the repository |
 |---|---|---|---|
 | Base image | `docker.io/library/ros:jazzy-ros-base-noble@sha256:2589a8fba5257307857890173c069852c2abf913a0be7970f172478baecb09e4` | `ROS2/Dockerfile:5` | `ROS2/Dockerfile:11` says the direct apt versions were observed in a successful 2026-10-12 CI build |
-| `ros-jazzy-demo-nodes-cpp` | `0.33.11-1noble.20260920.235420` | `ROS2/Dockerfile:13` | Same. Direct apt versions only: **transitive apt packages are not locked**, so a rebuild can differ |
+| `ros-jazzy-demo-nodes-cpp` | `0.33.11-1noble.20261105.092654` | `ROS2/Dockerfile:13` | Same. Direct apt versions only: **transitive apt packages are not locked**, so a rebuild can differ |
 | `stress-ng` | `0.17.06-1build1` | `ROS2/Dockerfile:14` | Same |
-| `ros-jazzy-ros2-pulse` (opt-in telemetry pilot) | `0.5.0-1noble.20260914.160740` | `ROS2/Dockerfile:20` | `ROS2/jazzy/README.md` ("Image provenance, version pinning and limits") says it was resolved on 2026-10-28 and built and tested on amd64 in that pull request's CI |
+| `ros-jazzy-ros2-pulse` (opt-in telemetry pilot) | `0.7.0-1noble.20261105.090619` | `ROS2/Dockerfile:20` | `ROS2/jazzy/README.md` ("Image provenance, version pinning and limits") says it was resolved on 2026-10-28 and built and tested on amd64 in that pull request's CI |
 | `python3-venv` (hosts the `pulse-export` venv) | `3.12.3-0ubuntu2.1` | `ROS2/Dockerfile:22` | Same |
 | `ros2-pulse-top` (PyPI, provides `pulse-export`) | `0.6.1`, wheel sha256 `3a5cf388e836029fd82d416d4f81c348f0371a2c7e9a8e4e279607448610075a`, `--no-deps` | `ROS2/Dockerfile:36-37` | Same |
 | ROS 2 distribution | Jazzy Jalisco, Ubuntu 24.04 (Noble); `ROS2/jazzy/README.md` states support "through May 2029" | `ROS2/jazzy/README.md:5` | Distro and OS are asserted at run time by `scripts/test-ros2-image.sh:12,19` (`ROS_DISTRO == jazzy`, `VERSION_ID == 24.04`) |
