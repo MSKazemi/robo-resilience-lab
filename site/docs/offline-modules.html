@@ -22,7 +22,7 @@
 <pre><code>git clone https://github.com/MSKazemi/robo-resilience-lab.git
 cd robo-resilience-lab</code></pre>
 <div class="doc-table-wrap" role="region" aria-label="Module overview table (scrolls horizontally on small screens)" tabindex="0"><table class="doc-table"><caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Offline research modules, what each one answers and the kind of data it uses</caption><thead><tr><th scope="col">Module</th><th scope="col">Question it answers</th><th scope="col">Data</th><th scope="col">Issue / PR</th></tr></thead><tbody>
-<tr><td><a href="#sequence-probe">ROS 2 sequence probe</a></td><td>Which numbered messages arrived, and did any arrive twice or out of order?</td><td>Synthetic logs (ROS adapters not run)</td><td>context <a href="https://github.com/MSKazemi/robo-resilience-lab/issues/52">#52</a> / <a href="https://github.com/MSKazemi/robo-resilience-lab/pull/122">PR #122</a></td></tr>
+<tr><td><a href="#sequence-probe">ROS 2 sequence probe</a></td><td>Which numbered messages arrived, and did any arrive twice or out of order?</td><td>Synthetic logs (ROS adapters run once, in one container)</td><td>context <a href="https://github.com/MSKazemi/robo-resilience-lab/issues/52">#52</a> / <a href="https://github.com/MSKazemi/robo-resilience-lab/pull/122">PR #122</a></td></tr>
 <tr><td><a href="#mock-policy">Observation/action contract and mock policy</a></td><td>Is a simulated observation or action well-formed, fresh and inside the joint limits?</td><td>Synthetic, seeded</td><td><a href="https://github.com/MSKazemi/robo-resilience-lab/issues/55">#55</a> / <a href="https://github.com/MSKazemi/robo-resilience-lab/pull/113">PR #113</a></td></tr>
 <tr><td><a href="#action-gate">Fail-closed simulated action gate</a></td><td>Should this proposed simulated action be allowed, held or rejected?</td><td>Simulation, logical ticks</td><td><a href="https://github.com/MSKazemi/robo-resilience-lab/issues/59">#59</a> / <a href="https://github.com/MSKazemi/robo-resilience-lab/pull/128">PR #128</a></td></tr>
 <tr><td><a href="#skill-review">Skill-proposal review</a></td><td>Is this text a well-formed call to an allowlisted simulated skill?</td><td>Synthetic corpus</td><td><a href="https://github.com/MSKazemi/robo-resilience-lab/issues/64">#64</a>, <a href="https://github.com/MSKazemi/robo-resilience-lab/issues/86">#86</a> / <a href="https://github.com/MSKazemi/robo-resilience-lab/pull/130">PR #130</a></td></tr>
@@ -33,7 +33,7 @@ cd robo-resilience-lab</code></pre>
 <p>Every command below was re-run on 2026-11-20 from a checkout of commit <code>e45de7a</code> with Python 3.12.3 on Linux. The exit codes in the comments are the ones observed then. They show that the commands work as written. They do not add any measured result.</p>
 
 <h2 id="sequence-probe">ROS 2 sequence probe</h2>
-<div class="doc-badges"><span class="doc-badge">CORE / UNIT-TESTED</span><span class="doc-badge legacy">ROS ADAPTERS / NOT RUN</span></div>
+<div class="doc-badges"><span class="doc-badge">CORE / UNIT-TESTED</span><span class="doc-badge legacy">ROS ADAPTERS / ONE CONTAINER ONLY</span></div>
 <p>A counting tool for one ROS 2 topic. The publisher sends numbered messages; the subscriber records which ones arrived and reports gaps, duplicates and reordering in a strict JSON-lines log. Every timestamp carries the name of its clock, and clocks are never mixed. Without ROS you can simulate a log with chosen faults and analyse it.</p>
 <pre><code>python3 -m unittest discover -s examples/ros2-sequence-probe/tests -t examples/ros2-sequence-probe   # exit 0
 
@@ -42,7 +42,7 @@ python3 -m seqprobe simulate --count 20 --drop 5,6 --duplicate 9 --swap 12 --out
 python3 -m seqprobe analyze /tmp/demo.jsonl   # exit 1: the SYNTHETIC log contains the injected loss
 cd ../..</code></pre>
 <h3 id="sequence-probe-limits">What it does not claim</h3>
-<ul><li>It counts messages only. It reports no latency, jitter, throughput or "resilience" figure.</li><li>The <code>rclpy</code> publisher and subscriber adapters were written without a ROS installation and have not been run, in the Jazzy image or anywhere else.</li><li>The tests exercise the counting logic over an in-memory channel. They do not test DDS, a network or Kubernetes.</li></ul>
+<ul><li>It counts messages only. It reports no latency, jitter, throughput or "resilience" figure.</li><li>The <code>rclpy</code> publisher and subscriber adapters were run once on 2026-11-20, on one host, inside one Jazzy container (<a href="https://github.com/MSKazemi/robo-resilience-lab/blob/main/examples/ros2-sequence-probe/RESULTS-2026-11-20-jazzy-container.md">recorded results</a>). They have not been run across containers, nodes or Kubernetes.</li><li>The tests exercise the counting logic over an in-memory channel. They do not test DDS, a network or Kubernetes.</li></ul>
 <p><a href="https://github.com/MSKazemi/robo-resilience-lab/tree/main/examples/ros2-sequence-probe">Read the sequence probe README ↗</a></p>
 
 <h2 id="mock-policy">Observation/action contract and mock policy</h2>

@@ -2,7 +2,7 @@
 
 > **SYNTHETIC and offline.** This directory defines a pin-file format for Hugging Face model and dataset revisions, a validator that rejects mutable references, a resolver that maps pins to the on-disk cache layout `huggingface_hub` uses, and a checker that verifies cached files by sha256. Every repo id, revision and file shipped here is **invented**: `rrl-synthetic/*` repos and their commit hashes are not real Hugging Face repos or commits, and the "weights" are a few lines of text. **Nothing is downloaded, no model is loaded, no ROS 2, Kubernetes, GPU or robot is involved, and no credentials are needed or read.**
 
-Addresses part of issue [#58](https://github.com/MSKazemi/robo-resilience-lab/issues/58) (umbrella [#53](https://github.com/MSKazemi/robo-resilience-lab/issues/53)). Python 3 standard library only, CPU only. It does **not** import `huggingface_hub` and opens no network connection (a test patches `socket` to fail and checks that the cache check still passes). The test suite runs on its own; it is **not yet wired into** `scripts/ci/run-offline-checks.sh`.
+Addresses part of issue [#58](https://github.com/MSKazemi/robo-resilience-lab/issues/58) (umbrella [#53](https://github.com/MSKazemi/robo-resilience-lab/issues/53)). Python 3 standard library only, CPU only. It does **not** import `huggingface_hub` and opens no network connection (a test patches `socket` to fail and checks that the cache check still passes). The test suite also runs as part of `scripts/ci/run-offline-checks.sh` (`make hf-pins-test` runs it alone).
 
 ## Commands (run from the repository root)
 
