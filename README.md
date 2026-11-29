@@ -234,7 +234,7 @@ These directories hold small, CPU-only, standard-library modules with unit tests
 
 | Module | What it is | Check |
 | --- | --- | --- |
-| [`examples/ros2-sequence-probe/`](examples/ros2-sequence-probe/README.md) | Sequence-ID probe that counts gaps, duplicates and reordering; the `rclpy` adapters are documented but not run | `make seqprobe-test` |
+| [`examples/ros2-sequence-probe/`](examples/ros2-sequence-probe/README.md) | Sequence-ID probe that counts gaps, duplicates and reordering; the `rclpy` adapters were [run once in one Jazzy container](examples/ros2-sequence-probe/RESULTS-2026-11-20-jazzy-container.md), not across containers or workers | `make seqprobe-test` |
 | [`experiments/e02-dds-resilience/`](experiments/e02-dds-resilience/README.md) | Scenario matrix and trace analysis on synthetic traces; no live results | `make e02-test` |
 | [`experiments/edge-cloud-placement/`](experiments/edge-cloud-placement/README.md) | Simulated local, remote and deadline-aware placement with a non-actuating sink | `make placement-test` |
 | [`experiments/model-serving-fairness/`](experiments/model-serving-fairness/README.md) | Simulated FIFO, EDF and fair scheduling with a model cache | `make serving-test` |
@@ -244,9 +244,10 @@ These directories hold small, CPU-only, standard-library modules with unit tests
 | [`examples/cloud-robotics/action-gate/`](examples/cloud-robotics/action-gate/README.md) | Fail-closed simulated action gate and deterministic fault suite | `make action-gate-test` |
 | [`examples/ros2-fault-triage-casebook/`](examples/ros2-fault-triage-casebook/README.md) | Synthetic DDS/QoS fault casebook with a rule baseline (a regression check, not accuracy) | `make fault-triage-test` |
 | [`examples/cloud-robotics/skill-proposal-review/`](examples/cloud-robotics/skill-proposal-review/README.md) | Typed simulated skills and a fail-closed proposal reviewer with an injection corpus | `make skill-review-test` |
+| [`examples/hf-revision-pins/`](examples/hf-revision-pins/README.md) | Pin format, validator and offline cache check for immutable Hugging Face revisions; synthetic pins, no download | `make hf-pins-test` |
 | [`DataAnalysis/recovery_metrics.py`](DataAnalysis/README.md) | Pod-recovery measurement definitions; `RH.py` is a dry run unless `--yes`; no live run | `make recovery-test` |
 
-`make offline-checks` runs all of them together with the Markdown link, site and secret checks.
+`make offline-checks` runs all of them together with the Markdown link, site and secret checks. To walk through six of them step by step, follow the [offline research modules tutorial](docs/tutorials/OFFLINE-RESEARCH-MODULES.md).
 
 ## Use Cases
 

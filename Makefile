@@ -23,7 +23,7 @@ WORKERS     := $(CLUSTER)-worker,$(CLUSTER)-worker2
 VENV ?= .venv
 PY   := $(VENV)/bin/python
 
-.PHONY: help check-prereqs demo verify verify-negative clean analysis-venv analyze-sample analysis-offline analysis-test offline-checks seqprobe-test e02-test placement-test placement-sim serving-test serving-sim lerobot-dq-test agent-mobility-test run-manifest-test action-gate-test fault-triage-test skill-review-test recovery-test
+.PHONY: help check-prereqs demo verify verify-negative clean analysis-venv analyze-sample analysis-offline analysis-test offline-checks seqprobe-test e02-test placement-test placement-sim serving-test serving-sim lerobot-dq-test agent-mobility-test run-manifest-test action-gate-test fault-triage-test skill-review-test recovery-test hf-pins-test
 
 help:
 	@echo 'ROS 2 on Kubernetes - lightweight kind profile (cluster "$(CLUSTER)")'
@@ -58,6 +58,7 @@ help:
 	@echo '  make action-gate-test     fail-closed simulated action gate and fault suite (examples/cloud-robotics/action-gate)'
 	@echo '  make fault-triage-test    synthetic DDS/QoS fault casebook and rule baseline (examples/ros2-fault-triage-casebook)'
 	@echo '  make skill-review-test    simulated skill catalogue and proposal reviewer (examples/cloud-robotics/skill-proposal-review)'
+	@echo '  make hf-pins-test         immutable Hugging Face revision pins and offline cache check (examples/hf-revision-pins)'
 	@echo '  make recovery-test        pod-recovery measurement functions and dry-run scripts (DataAnalysis; no cluster)'
 	@echo
 	@echo 'Exit codes: 0 success; non-zero on any failure (missing prerequisite, build, cluster or verification failure).'
@@ -168,6 +169,9 @@ fault-triage-test:
 
 skill-review-test:
 	python3 -m unittest discover -s examples/cloud-robotics/skill-proposal-review/tests -t examples/cloud-robotics/skill-proposal-review
+
+hf-pins-test:
+	python3 -m unittest discover -s examples/hf-revision-pins/tests -t examples/hf-revision-pins
 
 recovery-test:
 	python3 -m unittest discover -s DataAnalysis/tests -p 'test_recovery_metrics.py'

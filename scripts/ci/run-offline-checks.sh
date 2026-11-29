@@ -22,6 +22,7 @@ MODULE_DIRS=(
   examples/cloud-robotics/action-gate
   examples/ros2-fault-triage-casebook
   examples/cloud-robotics/skill-proposal-review
+  examples/hf-revision-pins
   experiments/e02-dds-resilience
   experiments/edge-cloud-placement
   experiments/model-serving-fairness

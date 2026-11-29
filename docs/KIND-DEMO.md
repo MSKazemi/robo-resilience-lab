@@ -145,11 +145,11 @@ This repository uses three states ([definitions](./ROS2-KUBERNETES-DDS-GUIDE.md#
 |---|---|
 | `legacy` | Vagrant profile (Ubuntu 22.04, Kubernetes 1.29, Weave Net) and the Foxy stress-ng manifests |
 | `container tested` | The Jazzy image checked inside a single container by CI |
-| `cross-worker verified` | **Only this kind profile on kindnetd**, as recorded above: commit `862b026`, 2026-10-27, `make demo && make verify` (exit 0) on one host. It does not extend to other CNIs, other clusters, the Vagrant profile or other hosts. |
+| `cross-worker verified` | **Only this kind profile on kindnetd**, as recorded above: commit `862b026`, 2026-10-27, `make demo && make verify` (exit 0) on one host. A later recorded run on `main` at `e45de7a` (2026-11-20, one host, `make verify` and `make verify-negative` exit 0; the image was built by hand with two newer package pins, so `make demo` itself was not run) is in [`kind/runs/2026-11-20-main-e45de7a/`](../kind/runs/2026-11-20-main-e45de7a/README.md). It does not extend to other CNIs, other clusters or the Vagrant profile. |
 
 ## CI
 
-[`.github/workflows/kind-demo.yml`](../.github/workflows/kind-demo.yml) runs `make demo`, `make verify`, `make verify-negative` and `make clean` on `ubuntu-24.04` for pull requests that touch the relevant paths, and on manual dispatch. It pins `actions/checkout` to a commit SHA, installs checksum-verified kind and kubectl binaries, and uses `contents: read` permissions. **This workflow has not been executed yet** (it could not be run in the environment where it was written); treat the first GitHub run as the first real test.
+[`.github/workflows/kind-demo.yml`](../.github/workflows/kind-demo.yml) runs `make demo`, `make verify`, `make verify-negative` and `make clean` on `ubuntu-24.04` for pull requests that touch the relevant paths, and on manual dispatch. It pins `actions/checkout` to a commit SHA, installs checksum-verified kind and kubectl binaries, and uses `contents: read` permissions. It has completed successfully on GitHub, for example [on 2026-11-28 for commit `9ab2924`](https://github.com/MSKazemi/robo-resilience-lab/actions/runs/46173384635). A passing run shows the demo worked on a single GitHub-hosted runner at that commit, nothing more.
 
 ## Limits
 

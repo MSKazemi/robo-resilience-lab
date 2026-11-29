@@ -13,7 +13,8 @@
 | Understand what is already in the repo and what is in a PR | [28 October repository audit](REPOSITORY-AUDIT-2026-10-28.md) | Observed GitHub snapshot |
 | Build/use the current ROS 2 image | [Jazzy image guide](../ROS2/jazzy/README.md) | Container-level smoke check documented |
 | Read the **historical** three-VM path | [Root README](../README.md), [cluster setup](../KubernetesClusterSetup/README.md) | Legacy Foxy / Kubernetes 1.29 / Weave Net; NOT current E2E verification |
-| See which experiments exist, how to re-run them and what they do **not** show | [Experiment status registry](EXPERIMENT-STATUS.md) | Offline code and tests only; no measured results |
+| Walk through six offline modules step by step | [Offline research modules tutorial](tutorials/OFFLINE-RESEARCH-MODULES.md) | Synthetic and simulated outputs; no cluster |
+| See which experiments exist, how to re-run them and what they do **not** show | [Experiment status registry](EXPERIMENT-STATUS.md) | Offline code and tests, plus recorded runs of the kind baseline |
 | Check pinned versions and which claims each one supports | [Version matrix](VERSION-MATRIX.md) | Read from source files, with line references |
 | Learn DDS networking and current limitations | [ROS 2 / Kubernetes / DDS guide](ROS2-KUBERNETES-DDS-GUIDE.md) | Partly implemented and partly proposed |
 | Work with existing Prometheus data | [Offline dataset guide](../DataAnalysis/dataset/README.md) | Historical sample; not a current benchmark |
