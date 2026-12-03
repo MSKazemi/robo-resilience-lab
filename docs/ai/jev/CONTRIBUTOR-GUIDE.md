@@ -8,12 +8,12 @@ Follow repository [AGENTS.md](../../../AGENTS.md), [CONTRIBUTING.md](../../../CO
 
 | Level | Task | Issue / dependency | What counts as proof |
 | --- | --- | --- | --- |
-| Beginner | Review synthetic JSON, fault taxonomy, docs clarity and bad examples | [#73](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/73) | Verified JSON parsing + review of named paths |
-| Beginner / Python | Offline deterministic incident classifier with `unknown` | [#74](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/74) | Offline unit tests, zero external calls |
-| Intermediate | Typed schemas and sanitized optional Jev adapter | [#74](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/74), [#55](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/55) | Fake API response tests, timeout, 429, schema rejection |
-| MSc | Experimental preregistration and dataset-leakage tests | [#75](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/75), [#60](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/60) | Held-out manifest and reproducible analysis |
-| PhD | Jev calibration, drift and abstention vs baselines | [#75](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/75) | Predeclared metrics, raw data and uncertainty |
-| Advanced | Simulator-only agent screening or placement | [#64](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/64), [#62](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/62) | Independent safety gate, network/sim test proof |
+| Beginner | Review synthetic JSON, fault taxonomy, docs clarity and bad examples | [#73](https://github.com/MSKazemi/robo-resilience-lab/issues/73) | Verified JSON parsing + review of named paths |
+| Beginner / Python | Offline deterministic incident classifier with `unknown` | [#74](https://github.com/MSKazemi/robo-resilience-lab/issues/74) | Offline unit tests, zero external calls |
+| Intermediate | Typed schemas and sanitized optional Jev adapter | [#74](https://github.com/MSKazemi/robo-resilience-lab/issues/74), [#55](https://github.com/MSKazemi/robo-resilience-lab/issues/55) | Fake API response tests, timeout, 429, schema rejection |
+| MSc | Experimental preregistration and dataset-leakage tests | [#75](https://github.com/MSKazemi/robo-resilience-lab/issues/75), [#60](https://github.com/MSKazemi/robo-resilience-lab/issues/60) | Held-out manifest and reproducible analysis |
+| PhD | Jev calibration, drift and abstention vs baselines | [#75](https://github.com/MSKazemi/robo-resilience-lab/issues/75) | Predeclared metrics, raw data and uncertainty |
+| Advanced | Simulator-only agent screening or placement | [#64](https://github.com/MSKazemi/robo-resilience-lab/issues/64), [#62](https://github.com/MSKazemi/robo-resilience-lab/issues/62) | Independent safety gate, network/sim test proof |
 
 ## One-issue contribution workflow
 
@@ -28,7 +28,7 @@ Follow repository [AGENTS.md](../../../AGENTS.md), [CONTRIBUTING.md](../../../CO
 
 ```text
 We are working on issue #74 in
-https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment
+https://github.com/MSKazemi/robo-resilience-lab
 Read AGENTS.md, the current issue description, and docs/ai/jev/README.md,
 ARCHITECTURE.md, SAFETY-PRIVACY.md and GETTING-STARTED.md.
 Treat proposed paths as NOT implemented unless files actually exist.

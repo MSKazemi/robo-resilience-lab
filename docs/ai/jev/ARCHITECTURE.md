@@ -1,6 +1,6 @@
 # Architecture — Jev advisory decisions for cloud–edge robotics
 
-> **Design only.** No service, ROS 2 adapter, Jev provider, Kubernetes deployment, or safety gate is implemented by this document. Related: [#73](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/73), [#55](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/55), [#59](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/59), [#60](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/60).
+> **Design only.** No service, ROS 2 adapter, Jev provider, Kubernetes deployment, or safety gate is implemented by this document. Related: [#73](https://github.com/MSKazemi/robo-resilience-lab/issues/73), [#55](https://github.com/MSKazemi/robo-resilience-lab/issues/55), [#59](https://github.com/MSKazemi/robo-resilience-lab/issues/59), [#60](https://github.com/MSKazemi/robo-resilience-lab/issues/60).
 
 ## 1. Purpose and trust boundaries
 

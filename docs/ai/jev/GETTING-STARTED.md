@@ -1,6 +1,6 @@
 # Getting started — a Jev research demo that does not require a robot
 
-> **Today this is a documentation-only exercise, not a runnable Jev-integrated ROS 2 app.** First prove the fixture/request shape; issue [#74](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/74) tracks the offline baseline and optional live adapter.
+> **Today this is a documentation-only exercise, not a runnable Jev-integrated ROS 2 app.** First prove the fixture/request shape; issue [#74](https://github.com/MSKazemi/robo-resilience-lab/issues/74) tracks the offline baseline and optional live adapter.
 
 **Audience:** ROS 2 students, Kubernetes developers, new AI contributors, and MSc/PhD researchers.
 **Requirements for the offline steps:** a repository checkout, Python 3 and a text editor. No VM, Kubernetes cluster, GPU, ROS installation, cloud account or API key.
@@ -70,7 +70,7 @@ Before implementing, propose a **deterministic** offline rule:
 
 A production-quality rule baseline must be specified and tested more carefully; those lines are *teaching examples*, not currently shipped executable behavior.
 
-Next: read [architecture](ARCHITECTURE.md), contribute one small bounded task under [issue #74](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/74), and use [benchmark protocol](BENCHMARK-PROTOCOL.md) for honest comparisons.
+Next: read [architecture](ARCHITECTURE.md), contribute one small bounded task under [issue #74](https://github.com/MSKazemi/robo-resilience-lab/issues/74), and use [benchmark protocol](BENCHMARK-PROTOCOL.md) for honest comparisons.
 
 ## Common mistakes
 

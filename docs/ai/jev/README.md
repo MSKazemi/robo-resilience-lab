@@ -1,6 +1,6 @@
 # Jev + ROS 2 + Kubernetes — Cloud–Edge Decision Intelligence Lab
 
-> **Status (2026-10-27): research design and documentation only. No Jev adapter, benchmark, runtime demo, robot actuation, or integration test has been implemented by these documents.**
+> **Status (2026-10-27; links and repository status notes updated 2026-12-03): research design and documentation only. No Jev adapter, benchmark, runtime demo, robot actuation, or integration test has been implemented by these documents.** The TypeSafe API field names and limitations described here date from 2026-10-27 and were not re-checked on 2026-12-03.
 >
 > This is an independent educational experiment in the [ROS 2 on Kubernetes Lab](../../../README.md), **not** an official TypeSafe project or an approved safety-critical robot controller.
 
@@ -10,7 +10,7 @@ Study **when a narrow, probabilistic decision model is useful alongside determin
 
 **Three questions:** Can Jev improve incident triage quality? Is that improvement worth hosted API latency/cost? How robust are classifications to ambiguity, untrusted logs and changing decision criteria?
 
-This repo's Vagrant/Foxy/Kubernetes 1.29 configuration is historical. The Jazzy image's same-container message smoke test does **not** demonstrate cross-node DDS or a robotics fleet. The experiments below start with **synthetic read-only incidents** and do not require those unverified capabilities.
+This repo's Vagrant/Foxy/Kubernetes 1.29 configuration is historical. The Jazzy image's same-container message smoke test does **not** demonstrate cross-node DDS or a robotics fleet. A separate [kind demo](../../KIND-DEMO.md) records messages crossing between two kind workers; it does not validate the Vagrant lab, another network plugin or multiple machines. The experiments below start with **synthetic read-only incidents** and do not require those unverified capabilities.
 
 ## Start here
 
@@ -31,18 +31,18 @@ This repo's Vagrant/Foxy/Kubernetes 1.29 configuration is historical. The Jazzy 
 
 Jev belongs at the **supervisory/decision-support layer**, never in emergency stop, raw actuator, hard-real-time, or unbounded autonomous command loops. No Jev answer can grant Kubernetes permissions, bypass the simulator action gate or override resource/latency limits.
 
-Current vendor access is a hosted API that requires credentials and may incur costs. The **offline baseline** will work without a Jev account once issue [#74](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/74) is implemented; it is **not present today**.
+Current vendor access is a hosted API that requires credentials and may incur costs. The **offline baseline** will work without a Jev account once issue [#74](https://github.com/MSKazemi/robo-resilience-lab/issues/74) is implemented; it is **not present today**. A related [synthetic fault triage casebook with a rule baseline](../../../examples/ros2-fault-triage-casebook/README.md) exists for issue [#84](https://github.com/MSKazemi/robo-resilience-lab/issues/84); it has its own fault classes, calls no model and does not close #74.
 
 ## Eight proposed research scenarios
 
 | Priority | Scenario | Jev primitive | Proposed measurement | Delivery |
 | --- | --- | --- | --- | --- |
-| P1 | ROS 2 / Kubernetes fault triage | Choice + optional Noul | Macro-F1, abstention, cost | [#74](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/74) |
-| P2 | LLM-proposed simulator skill screening | Choice / Noul | Unsafe-proposal recall + reviewer workload | [#64](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/64) |
-| P2 | Edge vs cloud inference placement advice | Choice | Task outcomes, eligible-placement regret | [#62](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/62) |
+| P1 | ROS 2 / Kubernetes fault triage | Choice + optional Noul | Macro-F1, abstention, cost | [#74](https://github.com/MSKazemi/robo-resilience-lab/issues/74) |
+| P2 | LLM-proposed simulator skill screening | Choice / Noul | Unsafe-proposal recall + reviewer workload | [#64](https://github.com/MSKazemi/robo-resilience-lab/issues/64) |
+| P2 | Edge vs cloud inference placement advice | Choice | Task outcomes, eligible-placement regret | [#62](https://github.com/MSKazemi/robo-resilience-lab/issues/62) |
 | P2 | Observability alert grouping and routing | Choice / Score | Incident triage quality | Proposal |
-| P3 | Multi-robot simulated task candidate ranking | Choice | Fairness and task completion | [#69](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/69) |
-| P3 | Hugging Face policy candidate review | Choice / Score | Compatibility errors and review agreement | [#57](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/57) |
+| P3 | Multi-robot simulated task candidate ranking | Choice | Fairness and task completion | [#69](https://github.com/MSKazemi/robo-resilience-lab/issues/69) |
+| P3 | Hugging Face policy candidate review | Choice / Score | Compatibility errors and review agreement | [#57](https://github.com/MSKazemi/robo-resilience-lab/issues/57) |
 | P3 | Maintenance advisory classification | Choice / Noul | Recall and false-alarm burden | Proposal |
 | P3 | Policy-server capacity review | Score / Choice | Queueing, workload cost | Proposal |
 
@@ -63,10 +63,10 @@ Use the [Getting started](GETTING-STARTED.md) page to validate the example JSON 
 | Area | Verified in this repository today? | Requirement before a claim |
 | --- | --- | --- |
 | Jev-specific documentation and static example requests | Documentation proposed in this change | Review Markdown/JSON and official references |
-| Offline Jev-comparator baseline | **No** | Implement and test issue #74 |
+| Offline Jev-comparator baseline | **No**; only the separate #84 casebook rule baseline on synthetic cases | Implement and test issue #74 |
 | Live Jev classification | **No** | Opt-in integration, provider credentials and response validation |
 | Experimental Jev-vs-LLM results | **No** | #75 and #60 reproducibility checks |
-| Cross-worker ROS 2 / DDS | **Not validated** | #14 / #15 / #16 |
+| Cross-worker ROS 2 / DDS | Recorded only for the separate [kind demo](../../KIND-DEMO.md); **not** for the Vagrant lab or multiple machines | #14 / #15 / #16 |
 | Actuation or robot safety | **Not supported** | Separate certified design/review beyond this lab |
 
 ## Source documents, roadmap and attribution
@@ -74,7 +74,7 @@ Use the [Getting started](GETTING-STARTED.md) page to validate the example JSON 
 - [TypeSafe introduction](https://docs.typesafe.ai/introduction), [Choice](https://docs.typesafe.ai/primitives/choice), [Score](https://docs.typesafe.ai/primitives/score), [Noul](https://docs.typesafe.ai/primitives/noul), [API](https://docs.typesafe.ai/api/system-one).
 - [Known Jev 1.13 limitations](https://docs.typesafe.ai/model-jaggedness/jev-1.13): math, timestamps, option order, adversarial input and overly broad state need independent handling.
 - [Architecture](ARCHITECTURE.md) · [Scenarios](SCENARIOS.md) · [Benchmark protocol](BENCHMARK-PROTOCOL.md) · [Safety/privacy](SAFETY-PRIVACY.md) · [Contribute](CONTRIBUTOR-GUIDE.md).
-- Planning: [#73 Jev umbrella](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/73), [#74 offline PoC](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/74), [#75 evaluation](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/75).
-- Related work planned elsewhere in this repo: [#72 general Cloud Robotics/AI docs PR](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/pull/72) and [#63 GitHub Pages site PR](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/pull/63). These are **not** proof of shipped Jev support.
+- Planning: [#73 Jev umbrella](https://github.com/MSKazemi/robo-resilience-lab/issues/73), [#74 offline PoC](https://github.com/MSKazemi/robo-resilience-lab/issues/74), [#75 evaluation](https://github.com/MSKazemi/robo-resilience-lab/issues/75).
+- Related repository work, since merged: [#72 Cloud Robotics and AI documentation](https://github.com/MSKazemi/robo-resilience-lab/pull/72) and [#63 website](https://github.com/MSKazemi/robo-resilience-lab/pull/63). Neither is proof of shipped Jev support.
 
 **Brand and data integrity:** TypeSafe and Jev are their owners' names/marks. Do not imply sponsorship. Never commit API keys, unlicensed images, physical robot locations, private user logs or invented benchmark results.

@@ -1,6 +1,6 @@
 # Safety, privacy and threat model — proposed Jev cloud–edge robotics lab
 
-> **Risk guidance, not a certification, compliance claim or verified system property.** Applies to a proposed Jev-based *advisory* research component, not a physical robot controller. Consult root [SAFETY.md](../../../SAFETY.md), [SECURITY.md](../../../SECURITY.md), [AGENTS.md](../../../AGENTS.md), and the [ethics issue #67](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/67).
+> **Risk guidance, not a certification, compliance claim or verified system property.** Applies to a proposed Jev-based *advisory* research component, not a physical robot controller. Consult root [SAFETY.md](../../../SAFETY.md), [SECURITY.md](../../../SECURITY.md), [AGENTS.md](../../../AGENTS.md), and the [ethics issue #67](https://github.com/MSKazemi/robo-resilience-lab/issues/67).
 
 ## 1. Non-negotiable boundaries
 
@@ -60,6 +60,6 @@ Use test-only fake identifiers and values. If redaction fails or the data origin
 - [Jev 1.13 known failure cases](https://docs.typesafe.ai/model-jaggedness/jev-1.13)
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 - [OWASP LLM prompt injection guidance](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
-- [Parent proposal #73](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/73)
+- [Parent proposal #73](https://github.com/MSKazemi/robo-resilience-lab/issues/73)
 
 TypeSafe and Jev are third-party names. The project must never suggest TypeSafe sponsorship, vendor validation or safety endorsement.

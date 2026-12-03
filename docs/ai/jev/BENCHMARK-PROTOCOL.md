@@ -1,6 +1,6 @@
 # Reproducible research protocol — Jev vs alternative robotics decision methods
 
-> **Protocol draft only; no Jev/ROS 2 benchmark has been performed.** The goal is to measure real outcomes rather than reproduce vendor marketing claims. Align measured experiment structure with [issue #60](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/60) and [#75](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/75).
+> **Protocol draft only; no Jev/ROS 2 benchmark has been performed.** The goal is to measure real outcomes rather than reproduce vendor marketing claims. Align measured experiment structure with [issue #60](https://github.com/MSKazemi/robo-resilience-lab/issues/60) and [#75](https://github.com/MSKazemi/robo-resilience-lab/issues/75).
 
 ## 1. Decision problem and falsifiable hypotheses
 
@@ -126,4 +126,4 @@ This is a **documentation template**, not validated run output or a finalized sc
 - [ ] Explicit external validity limits: synthetic ROS 2 incidents are **not** real fleet telemetry.
 - [ ] No safety certification, robot-actuation or multicluster success claims.
 
-Related [Architecture](ARCHITECTURE.md) · [Safety/privacy](SAFETY-PRIVACY.md) · [#75 research issue](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/75).
+Related [Architecture](ARCHITECTURE.md) · [Safety/privacy](SAFETY-PRIVACY.md) · [#75 research issue](https://github.com/MSKazemi/robo-resilience-lab/issues/75).

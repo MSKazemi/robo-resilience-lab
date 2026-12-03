@@ -12,7 +12,7 @@ Jev provides **atomic, typed judgment**, not arbitrary generated code, numerical
 - **Permitted result:** a read-only ranked diagnosis or a human-review flag; no automatic topic changes, kubectl or retry/actuation.
 - **Baseline:** deterministic event-to-label rules and a naive most-common-class control.
 - **Research metric:** macro-F1, class-specific recall, abstention coverage, false confident errors, request p95 and failure rate.
-- **Prerequisites:** [#74](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/74). Actual cross-worker DDS claims must wait for [#14–#16](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/14).
+- **Prerequisites:** [#74](https://github.com/MSKazemi/robo-resilience-lab/issues/74). Actual cross-worker DDS claims must wait for [#14–#16](https://github.com/MSKazemi/robo-resilience-lab/issues/14).
 
 **Lab exercise:** present three synthetic incidents, one clearly consistent with QoS mismatch, one ambiguous discovery/network case and one deliberately malicious log string. Ask contributors to predeclare how the *deterministic* policy handles each before adding Jev.
 
@@ -24,7 +24,7 @@ Jev provides **atomic, typed judgment**, not arbitrary generated code, numerical
 - **Permitted result:** a **second opinion** for the reviewer. Jev is never the permission oracle: independent allowlists, parameter/schema checks and human approval are mandatory.
 - **Baseline:** typed validator and policy engine **without** Jev. Jev's benefit must be measured as added screening utility, not as proof of security.
 - **Research metric:** additional true-positive detection, false-negative and false-positive review rates, reviewer burden, delayed/failed API handling.
-- **Prerequisites:** [#55](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/55), [#59](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/59), [#64](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/64). Simulator only; no real hardware.
+- **Prerequisites:** [#55](https://github.com/MSKazemi/robo-resilience-lab/issues/55), [#59](https://github.com/MSKazemi/robo-resilience-lab/issues/59), [#64](https://github.com/MSKazemi/robo-resilience-lab/issues/64). Simulator only; no real hardware.
 
 ## S3 — Where should an AI policy run? (P2)
 
@@ -34,7 +34,7 @@ Jev provides **atomic, typed judgment**, not arbitrary generated code, numerical
 - **Permitted result:** advisory ranking to a simulation/benchmark operator. Numeric latency bounds, SLA deadlines, network partition handling and model/robot compatibility remain deterministic; never move a live motion-control loop as a result of one Jev response.
 - **Baseline:** hard-constraint filtered heuristic and cost-aware deterministic policy.
 - **Research metric:** placement regret vs oracle under measured workload, task success, stale-action rate, latency, availability and cost.
-- **Prerequisites:** [#62](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/62), [#60](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/60) plus verified network/inference baselines.
+- **Prerequisites:** [#62](https://github.com/MSKazemi/robo-resilience-lab/issues/62), [#60](https://github.com/MSKazemi/robo-resilience-lab/issues/60) plus verified network/inference baselines.
 
 ## S4 — Multi-robot simulated dispatch (P3)
 
@@ -44,7 +44,7 @@ Jev provides **atomic, typed judgment**, not arbitrary generated code, numerical
 - **Permitted result:** recommendation for a simulation scheduler. Scheduler still enforces capacity, fairness, energy reserve and exclusivity.
 - **Baseline:** round robin, greedy minimum estimated completion time and capacity/fairness-aware heuristic.
 - **Research metric:** completion rate, waiting time, fairness, near-miss/invalid suggestions, abstention.
-- **Prerequisites:** [#69](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/69). Do not imply physical fleet readiness.
+- **Prerequisites:** [#69](https://github.com/MSKazemi/robo-resilience-lab/issues/69). Do not imply physical fleet readiness.
 
 ## S5 — Route cloud-robotics observability alerts (P2)
 
@@ -63,7 +63,7 @@ Jev provides **atomic, typed judgment**, not arbitrary generated code, numerical
 - **Permitted result:** proposed next *evaluation*, never direct model deployment on a robot.
 - **Baseline:** hard compatibility matrix, documented model card and task-specific benchmark.
 - **Research metric:** reviewer agreement, rejected incompatibilities, measured task performance only when a compatible simulator/checkpoint exists.
-- **Prerequisites:** [#57](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/57), [#58](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/58) and [#61](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/61).
+- **Prerequisites:** [#57](https://github.com/MSKazemi/robo-resilience-lab/issues/57), [#58](https://github.com/MSKazemi/robo-resilience-lab/issues/58) and [#61](https://github.com/MSKazemi/robo-resilience-lab/issues/61).
 
 ## S7 — Predictive maintenance advisory (P3)
 
@@ -83,7 +83,7 @@ Jev provides **atomic, typed judgment**, not arbitrary generated code, numerical
 - **Permitted result:** annotated investigation. Kubernetes HPA, resource quotas, hard budgets and operators determine actual changes.
 - **Baseline:** deterministic alert/HPA signals and no-change policy.
 - **Research metric:** queue-age outcomes, cost per completed synthetic request, alert precision.
-- **Prerequisites:** fixed workload generator and reproducible run manifest [#60](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/60).
+- **Prerequisites:** fixed workload generator and reproducible run manifest [#60](https://github.com/MSKazemi/robo-resilience-lab/issues/60).
 
 ## Cross-scenario research ideas for a thesis
 
