@@ -13,7 +13,7 @@
 
 > **New proposed research expansion (not implemented):** [Cloud Robotics + AI/LLM Lab](./docs/cloud-robotics/README.md) adds an [18-scenario catalog](./docs/cloud-robotics/SCENARIO-CATALOG.md) for students and PhD researchers, [Hugging Face LeRobot integration](./docs/cloud-robotics/HUGGINGFACE-INTEGRATION.md), [bounded LLM/agentic robotics](./docs/cloud-robotics/AGENTIC-LLM-RESEARCH.md), [ethics/safety](./docs/cloud-robotics/ETHICS-SAFETY-AND-GOVERNANCE.md) and a [gated 12-month roadmap](./docs/cloud-robotics/ROADMAP-2026-2027.md). These are **designs, methods and open issues, not shipped robot AI features**. Existing two-worker ROS verification and maintained networking remain prerequisites.
 
-**Explore:** [Lightweight kind demo](./docs/KIND-DEMO.md) · [Windows and macOS guide](./docs/WINDOWS-AND-MAC.md) · [Jazzy image build and test](./ROS2/jazzy/README.md) · [Requirements](#prerequisites) · [Legacy Vagrant setup](#quickstart) · [Legacy ROS 2 tutorial](./ROS2/README.md) · [DDS networking guide](./docs/ROS2-KUBERNETES-DDS-GUIDE.md) · [Monitoring](./MonitoringSystem/README.md) · [Metrics analysis](./DataAnalysis/README.md) · [Simulated obs/action contract (CPU-only)](./docs/OBSERVATION-ACTION-CONTRACT.md) · [Good first issues](https://github.com/MSKazemi/robo-resilience-lab/labels/good%20first%20issue)
+**Explore:** [Lightweight kind demo](./docs/KIND-DEMO.md) · [Windows and macOS guide](./docs/WINDOWS-AND-MAC.md) · [Jazzy image build and test](./ROS2/jazzy/README.md) · [Requirements](#prerequisites) · [Legacy Vagrant setup](#quickstart) · [Legacy ROS 2 tutorial](./ROS2/README.md) · [DDS networking guide](./docs/ROS2-KUBERNETES-DDS-GUIDE.md) · [Monitoring](./MonitoringSystem/README.md) · [Metrics analysis](./DataAnalysis/README.md) · [Simulated obs/action contract (CPU-only)](./docs/OBSERVATION-ACTION-CONTRACT.md) · [Jev cloud–edge decision research (proposal)](./docs/ai/jev/README.md) · [Good first issues](https://github.com/MSKazemi/robo-resilience-lab/labels/good%20first%20issue)
 
 **Website:** [ROS 2 Kubernetes Lab](https://mskazemi.com/robo-resilience-lab/) (live; HTTP 200 checked 2026-11-06) · [Technical field guide](https://mskazemi.com/robo-resilience-lab/docs/) · Source: [landing page](./site/index.html), [website setup and publication guide](./site/README.md), [visual identity](./site/BRAND.md).
 
@@ -250,6 +250,8 @@ These directories hold small, CPU-only, standard-library modules with unit tests
 `make offline-checks` runs all of them together with the Markdown link, site and secret checks. To walk through six of them step by step, follow the [offline research modules tutorial](docs/tutorials/OFFLINE-RESEARCH-MODULES.md).
 
 ## Use Cases
+
+> **Emerging research (not implemented):** The [Jev + ROS 2 + Kubernetes decision-intelligence guide](./docs/ai/jev/README.md) proposes synthetic incident triage, advisory agent-skill screening and reproducible cloud/edge decision benchmarks. It is a documentation/research proposal, not a deployed Jev integration, a verified multi-node DDS test, or a robot controller. Start with [the hardware-free getting-started exercise](./docs/ai/jev/GETTING-STARTED.md).
 
 - **Study ROS 2 on Kubernetes locally** without cloud costs, on a sufficiently resourced workstation.
 - **Prototype and test** containerized robotics middleware and DDS communication patterns.
