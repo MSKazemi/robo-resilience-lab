@@ -4,75 +4,47 @@ These are **copy-and-paste prompts** for Claude Code and OpenAI Codex. Start eit
 
 Agents must follow [AGENTS.md](../AGENTS.md) and [CONTRIBUTING.md](../CONTRIBUTING.md). If they cannot access the GitHub issue, paste the current description. They should not invent issue requirements, skip review, or claim tests were run without evidence.
 
-## 1. First documentation PR: issue #25 — screenshot links
+## 1. Website audit: issue #89 — student scenario usability and accessibility
 
 ```text
-I am contributing to issue #25:
-https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/25
+I am contributing to issue #89:
+https://github.com/MSKazemi/robo-resilience-lab/issues/89
 
-First read AGENTS.md and the current issue body, asking me to paste it if you lack GitHub access.
-Inspect MonitoringSystem/README.md and the committed images/ directory.
-Find broken local image paths; check whether images/k8s1.png actually exists.
-If a referenced file is missing and no matching screenshot exists, remove that image
-reference while keeping the explanation readable. Don't invent screenshot files.
-Make meaningful, concise alt text for the remaining images based on their actual content.
-Edit only the necessary Markdown. Check the affected local image links and show your findings.
-Do not run Vagrant or modify Kubernetes manifests. At the end, show the diff,
-validation you performed, and what you did not verify.
+First read AGENTS.md, the current issue body and its parent epic #83, asking me to paste
+them if you lack GitHub access. Inspect site/scenarios, site/assets and scripts/validate-site.py.
+Audit accessibility and technical SEO for the content that actually exists: headings,
+link names, focus order, contrast, reduced-motion behavior, titles, meta descriptions and canonicals.
+Test responsive or keyboard behavior in a browser only if a real browser is available;
+otherwise say clearly that it was not tested. Do not report invented Lighthouse scores or search rankings.
+Propose small, scoped fixes and wait for my approval before editing.
+No autonomous push to main, no merge, and no spam outreach.
 ```
 
-**Human check:** Compare every image path with `images/` and visually inspect any screenshot whose description changed. Do not accidentally publish secrets shown in screenshots.
+**Human check:** Open the pages yourself at a narrow and a wide viewport and with the keyboard only. Every finding needs the exact URL, viewport and observed behavior, and any screenshot must be free of secrets.
 
-## 2. Documentation + accuracy: issue #24 — ROS 2 workload guide
+## 2. First coding PR: issue #93 — synthetic episode checks before a LeRobotDataset v3 conversion
 
 ```text
-Help me complete the currently open issue #24. Read AGENTS.md, ROS2/README.md,
-README.md and the three existing ROS2/ros_dep_*.yaml manifests first.
-Check the issue body before making changes.
-Identify the nonexistent ros_dep.yaml reference, namespace omissions and
-the fact that these manifests start stress-ng rather than talker/listener.
-Propose a documentation-only correction. Avoid claiming successful DDS messages
-or upgrading the stack; the actual runtime fix is tracked in issue #14.
-After approval, make only the minimal docs edits, check local references
-against committed files, and summarize remaining runtime limitations.
-Do not start Vagrant or change cluster security settings.
+I want to work on open issue #93 with a small PR.
+Read AGENTS.md, the issue text and its acceptance criteria, and examples/lerobot-data-quality/.
+The issue body is authoritative; if it is not accessible, ask me to paste it and do not guess.
+First propose a minimal change that meets the acceptance criteria, listing the files you would add or edit.
+It must not need Docker Hub secrets, push container images, start Vagrant VMs,
+or rewrite existing workloads. Do not change runtime behavior of current manifests or publish artifacts.
+Explain how you will verify the change without a cluster, and which checks you cannot run.
+After I approve, implement it, document the verification command where the issue's scope requires it,
+and show checks actually run and ones still awaiting GitHub CI.
 ```
 
-**Human check:** The commands should refer to real files, namespaces and workload behavior. Do not mark the issue as fixed if acceptance criteria are unmet.
+**Human check:** Confirm the issue's acceptance criteria are met and that no check implies a cluster, DDS or hardware test passed.
 
-## 3. First coding PR: issue #28 — Bash CI syntax check
+**Check what exists first:** `examples/lerobot-data-quality/` already holds a SYNTHETIC metadata contract for #93. It does not import LeRobot or write a real v3 dataset. Read it and the issue's acceptance criteria, and propose only what is still missing rather than re-implementing it. (This prompt used to target issue #55; PR [#113](https://github.com/MSKazemi/robo-resilience-lab/pull/113) implemented it and the issue was closed on 2026-11-20.)
 
-```text
-I want to implement open issue #28 with a small PR.
-Read AGENTS.md, the issue text, and .github/workflows/main.yaml.
-First propose a minimal separate GitHub Actions workflow that runs Bash syntax
-checks on tracked *.sh files for PRs. It must not need Docker Hub secrets,
-push container images, start Vagrant VMs, or rewrite all the existing scripts.
-Use a robust list of files including paths with spaces.
-Explain how you will prove a deliberately invalid script causes a nonzero exit,
-without committing the invalid file. Do not change runtime behavior or publish artifacts.
-After I approve, implement the workflow, document the local verification command
-in CONTRIBUTING.md, and show checks actually run and ones still awaiting GitHub CI.
-```
+## 3. Retired: Kubernetes manifest validation (issue #29)
 
-**Human check:** Review workflow permissions/triggers; ensure a green static job does not imply the cluster was tested.
+Issue [#29](https://github.com/MSKazemi/robo-resilience-lab/issues/29) is closed and PR [#112](https://github.com/MSKazemi/robo-resilience-lab/pull/112) (offline manifest schema validation, Kubernetes 1.29) is merged, so there is no starter prompt for it. To improve that check, open a new issue first and read `scripts/validate-k8s-manifests.py` and `.github/workflows/validate-k8s.yml`.
 
-## 4. Kubernetes validation: issue #29 — manifest schemas
-
-```text
-I want to work on issue #29. Read AGENTS.md and the open issue first.
-Inspect ROS2/*.yaml and identify built-in Kubernetes resources versus
-the VerticalPodAutoscaler custom resource. Propose a maintained offline
-schema-checking workflow with pinned tool version.
-Do not silently claim a built-in schema covers VerticalPodAutoscaler;
-either validate using an appropriate pinned CRD schema or explicitly document
-the excluded file. Keep PR checks independent of a cluster or credentials.
-After approval, implement minimal CI/doc changes and report actual validation.
-```
-
-**Human check:** Any VPA schema exception must be deliberate and documented, not a fake green test.
-
-## 5. Advanced issue #14 — ROS 2 talker/listener integration
+## 4. Advanced issue #14 — ROS 2 talker/listener integration
 
 ```text
 I want to plan (not immediately implement) issue #14.
@@ -89,7 +61,7 @@ Wait for human approval before editing.
 
 **Human check:** A listener receiving a message is not cross-worker evidence unless node placement and middleware configuration are also verified.
 
-## 6. Skeptical pre-PR review (any issue)
+## 5. Skeptical pre-PR review (any issue)
 
 ```text
 Review my uncommitted changes against AGENTS.md and the selected GitHub issue.
