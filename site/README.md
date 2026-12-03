@@ -80,7 +80,7 @@ The designed card is `site/assets/social-card.svg` (vector source) and `site/ass
 
 ## Accuracy requirements
 
-The historical Vagrant Kubernetes 1.29 / Weave Net / Foxy environment is **not** a current validated deployment. The newer ROS 2 Jazzy/Ubuntu 24.04 Dockerfile has an **image-local** talker/listener smoke test; cross-pod and cross-worker DDS communication are not established.
+The historical Vagrant Kubernetes 1.29 / Weave Net / Foxy environment is **not** a current validated deployment. The newer ROS 2 Jazzy/Ubuntu 24.04 Dockerfile has an **image-local** talker/listener smoke test. Cross-worker DDS delivery has been recorded only with the [lightweight kind demo](../docs/KIND-DEMO.md); it is not established on the Vagrant lab, other network plugins or multiple machines.
 
 The robotics illustration is explicitly **concept art**. The architecture diagram is illustrative, not a live cluster feed. The website must not display manufactured adoption counts, testimonials, customer logos, production readiness, or performance claims. See the root `README.md`, `AGENTS.md`, `ROS2/jazzy/README.md` and the lab's open issues for source evidence.
 
