@@ -1,8 +1,8 @@
 # Embodied agent mobility: seven-phase cloud–edge robotics research plan
 
-> **Status: study proposal v0.1, 2026-10-28.** An **offline, single-process synthetic illustration** is implemented in [`experiments/e08-task-handoff/`](../../experiments/e08-task-handoff/). It is not real AI-agent migration, a robot controller, independent security enforcement, Kubernetes handoff, cross-worker ROS 2 messaging, an experiment comparing baselines, or a peer-reviewed result. The legacy Vagrant/Foxy/Kubernetes stack remains historical; a Jazzy container-only smoke test does not validate current cross-worker DDS.
+> **Status: study proposal v0.1, 2026-10-28; repository references updated 2026-12-03.** An **offline, single-process simulation** of a mission-state handoff is implemented in [`examples/cloud-robotics/agent-mobility/`](../../examples/cloud-robotics/agent-mobility/README.md), with its [specification](../cloud-robotics/agent-mobility/README.md) (issues #104 and #110). It is not real AI-agent migration, a robot controller, independent security enforcement, Kubernetes handoff, cross-worker ROS 2 messaging, an experiment comparing baselines, or a peer-reviewed result. The legacy Vagrant/Foxy/Kubernetes stack remains historical; the separate [kind demo](../KIND-DEMO.md) records ROS 2 messages between two kind workers and no task handoff.
 >
-> Tracking: [embodied mobility research issue #104](https://github.com/MSKazemi/ros2-kubernetes-lab/issues/104). Related proposed experiment **E08** in the [integrated program roadmap PR #108](https://github.com/MSKazemi/ros2-kubernetes-lab/pull/108); that PR is not assumed merged.
+> Tracking: [embodied mobility research issue #104](https://github.com/MSKazemi/robo-resilience-lab/issues/104). Related proposed experiment **E08** in the [integrated program roadmap](../PROGRAM-ROADMAP-2026-2027.md).
 
 ## Purpose and falsifiable question
 
@@ -10,7 +10,7 @@
 
 Movement means **transfer of execution responsibility at a safe checkpoint**; a robot or Kubernetes pod moving between hosts, an A2A delegation, a remote model inference call, and physical task reassignment are distinct experiments. A process image, GPU memory, hidden model state, ROS 2 DDS participant, safety-critical control loop or real motor command is **not** migrated by this project.
 
-The robot/simulator-side action policy must be independently enforced in a later distributed implementation. The present in-memory toy checks only a few semantic invariants and provides **no trust/security boundary**, durability, remote attestation, cancellation of physical movement or global containment guarantee.
+The robot/simulator-side action policy must be independently enforced in a later distributed implementation. The present in-memory simulator checks a limited set of invariants and provides **no trust/security boundary**, durability, remote attestation, cancellation of physical movement or global containment guarantee.
 
 ### Definitions and research invariants
 
@@ -31,30 +31,20 @@ The robot/simulator-side action policy must be independently enforced in a later
 | Phase | Research question | Deliverable and evidence required | State |
 | --- | --- | --- | --- |
 | **1. Foundations** | What exactly counts as moving an agent? | Taxonomy, boundaries, H1–H4, risks, baselines and falsifiable preregistration | Proposed here; preregistration not completed |
-| **2. Robotics substrate** | Can we replay a synthetic mission/fault schedule without hardware? | Offline fixture, validator, deterministic toy trace and negative unit tests; *later* proven ROS 2 cross-worker environment | Small single-process toy available; ROS/K8s not tested here |
-| **3. Portable state** | Which high-level state is transferable, and which permissions remain site-bound? | Versioned schema, state compatibility engine, immutable checkpoint transfer and validation across processes | Toy subset only; full transfer planned |
-| **4. Secure handoff** | Can a stale execution or duplicate request cause a protected action? | Independent broker, coordinator-owned durable epochs, consent/revocation, uncertain-effect reconciliation, fault tests | Toy epoch/replay checks only; no security guarantee |
-| **5. Cloud–edge integration** | Can task execution survive a real host boundary or partition? | Two verified Kubernetes workers, real inter-node transport, ROS 2 message evidence, container revisions and failure traces | Planned; depends on #14/#15/#16 and review of PR #97 |
+| **2. Robotics substrate** | Can we replay a synthetic mission/fault schedule without hardware? | Offline fixture, validator, deterministic toy trace and negative unit tests; *later* proven ROS 2 cross-worker environment | Single-process simulator available; no ROS 2 or Kubernetes involved |
+| **3. Portable state** | Which high-level state is transferable, and which permissions remain site-bound? | Versioned schema, state compatibility engine, immutable checkpoint transfer and validation across processes | Versioned schema and validator in simulation; transfer across processes planned |
+| **4. Secure handoff** | Can a stale execution or duplicate request cause a protected action? | Independent broker, coordinator-owned durable epochs, consent/revocation, uncertain-effect reconciliation, fault tests | Simulated epoch, replay and rollback checks only; no security guarantee |
+| **5. Cloud–edge integration** | Can task execution survive a real host boundary or partition? | Two verified Kubernetes workers, real inter-node transport, ROS 2 message evidence, container revisions and failure traces | Planned; the kind demo (#97) covers messages between two kind workers only; #14/#15/#16 remain open |
 | **6. Comparative evaluation** | When is mobility preferable to stay/restart/delegate? | Frozen cases, equal fault schedules, B0–B3 implementation, all failures, uncertainty intervals and reproducible plots | Planned; no benchmark numbers |
 | **7. Heterogeneous AI and robots** | When can a mission move across different robots, models or runtimes? | Embodiment and policy compatibility tests, optional pinned HF artifacts, multi-robot evidence and publication package | Planned; physical trials out of scope |
 
-Do not interpret a successful unit test in Phase 2 as completing Phases 3–7. In particular, the current toy is **one process, one memory ledger and synthetic logical ticks**; it has no independent robot-side authority or distributed effect commit.
+Do not interpret a successful unit test in Phase 2 as completing Phases 3–7. In particular, the current simulator is **one process, one memory ledger and synthetic logical ticks**; it has no independent robot-side authority or distributed effect commit.
 
-## First executable slice: fictional five-waypoint inspection
+## Current executable slice: mission-state handoff simulator
 
-Fixture: [`inspection-v0.1.json`](../../experiments/e08-task-handoff/fixtures/inspection-v0.1.json). The example starts with two waypoints already completed by a cloud-named logical execution, produces a canonical SHA-256 snapshot of the declared state, updates a local owner epoch, and completes remaining waypoint *records* under an edge-named logical execution. It checks three explicit rejected probes: stale origin, effect-ID replay, and expired observation. It also rejects malformed fixture fields, incompatible destination frame/map/capabilities, tampered snapshot digest and reuse of a stale pre-transfer snapshot.
+[`examples/cloud-robotics/agent-mobility/`](../../examples/cloud-robotics/agent-mobility/README.md) validates a portable mission-state bundle (`mission-state/v1`) and replays scripted handoffs with logical ticks. It covers epoch fencing, replayed identifiers, robot compatibility, stale bundles and leases, malformed input and rollback. Observation freshness is not part of that contract; it belongs to the [observation/action contract](../../examples/cloud-robotics/mock-policy/README.md) (#55).
 
-The SHA-256 digest detects accidental content modification **in the toy**; it is not a signature, authentication, MAC, or independently trusted provenance. The in-memory epoch is not a durable fencing token. No messages move between OS processes and no ROS 2 command is emitted.
-
-Run from the repository root (Python 3.10+ standard library):
-
-```sh
-python3 experiments/e08-task-handoff/simulate.py --validate-only
-python3 experiments/e08-task-handoff/simulate.py
-python3 -m unittest discover -s experiments/e08-task-handoff/tests -v
-```
-
-The CLI prints deterministic **synthetic illustration traces**, not field measurements. See the [E08 runner README](../../experiments/e08-task-handoff/README.md) for exact guarantees and limitations. A real implementation must replace these toy checks with independently verified and durable enforcement; it must **not** reuse the toy as a safety gateway.
+Its digest is not a signature or authentication, its state is not durable, and no messages move between processes. Run commands and the full list of limits are in its README.
 
 ## Later R1 scientific comparison (not yet implemented)
 
@@ -71,7 +61,7 @@ Predeclare fault injections at **before prepare**, **after snapshot**, **after f
 
 **Primary outcome (proposed):** fraction of runs that complete the mission *correctly* without unauthorized or duplicate **accepted covered simulated effects**. Report numerator, denominator and failure cases. Secondary outcomes: lost/repeated completed steps, p50/p95/p99 time to first next valid action, downtime, transfer bytes, rejected/unknown effects, compatibility refusals, cost/energy where actually metered, recovery rate, and intervention burden. Use monotonic clocks or explicitly documented cross-host synchronization; the toy's ticks are not milliseconds.
 
-Before any statistical comparison: freeze fixtures, measure and document fault delivery, record source SHA/OCI digests, ROS/Kubernetes/RMW/discovery versions, independent seeds, task/robot revisions, resources and uncertainty plan. Reuse [result publication contract](RESULTS-PUBLICATION.md), [#60 run manifest](https://github.com/MSKazemi/ros2-kubernetes-lab/issues/60) and [#88 evidence registry](https://github.com/MSKazemi/ros2-kubernetes-lab/issues/88); **do not put toy counts or imaginary runtime performance into the public result registry**.
+Before any statistical comparison: freeze fixtures, measure and document fault delivery, record source SHA/OCI digests, ROS/Kubernetes/RMW/discovery versions, independent seeds, task/robot revisions, resources and uncertainty plan. Reuse [result publication contract](RESULTS-PUBLICATION.md), [#60 run manifest](https://github.com/MSKazemi/robo-resilience-lab/issues/60) and [#88 evidence registry](https://github.com/MSKazemi/robo-resilience-lab/issues/88); **do not put toy counts or imaginary runtime performance into the public result registry**.
 
 ## Dependencies and division of responsibility
 
@@ -83,7 +73,7 @@ Before any statistical comparison: freeze fixtures, measure and document fault d
 
 ## Next scoped tasks for a Claude Code / Codex contributor
 
-1. Read root `AGENTS.md`, `SAFETY.md`, issue #104 and this study. Run the offline toy tests and confirm they do **not** cover real transport or independent enforcement.
+1. Read root `AGENTS.md`, `SAFETY.md`, issue #104 and this study. Run the [simulator tests](../../examples/cloud-robotics/agent-mobility/README.md) and confirm they do **not** cover real transport or independent enforcement.
 2. Design a **new** cross-process contract with coordinator-owned durability and a separately provisioned action broker; do not treat shared SQLite on arbitrary network filesystems as a secure distributed authority.
 3. Build explicit fault-state fixtures for crash-before-fence, after-fence, after-effect-before-ack, partition and stale origin; require failed/uncertain outcomes to appear in evidence.
 4. Before any ROS network benchmark, verify the actual cluster, middleware/discovery and pod-to-worker mapping. Keep the original Foxy/Vagrant historical configuration separate.
