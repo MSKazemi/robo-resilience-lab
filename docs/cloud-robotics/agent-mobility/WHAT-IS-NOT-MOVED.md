@@ -14,7 +14,7 @@
 | Mission cursor preserved | Yes, by design | Not by itself; application-level | Not applicable | Origin keeps it | Not applicable |
 | Ownership generation changes | Yes (epoch + 1) | No | No | No | Should be tied to it, but is separate |
 | Needs the destination to match embodiment | Yes ([matrix](COMPATIBILITY-AND-CAPABILITY-MATRIX.md)) | Only for hardware access | Only for input/output shape | Capability of the delegate | Yes, plus safety case |
-| Where it is studied here | This folder (#104, #110) | Kubernetes lab (`KubernetesClusterSetup/`, manifests) | Placement experiments (#62, #85, #96), serving work | Study charter in PR #109 (arm B2) | Fail-closed action gate (#59) |
+| Where it is studied here | This folder (#104, #110) | Kubernetes lab (`KubernetesClusterSetup/`, manifests) | Placement experiments (#62, #85, #96), serving work | [Study plan](../../scenario-lab/agent-mobility.md) (arm B2) | Fail-closed action gate (#59) |
 
 ## 2. Explicit non-goals
 
