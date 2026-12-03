@@ -1,6 +1,6 @@
 # Publish the Hugging Face research Space (when authorized)
 
-> **Current status:** The Static Space is published at https://huggingface.co/spaces/mskazemi/robotops-research-explorer (public, `sdk: static`, `apache-2.0`; created and checked on 2026-10-28 from this starter). No Hugging Face Collection, model or dataset exists yet. This guide does not initiate any HF upload and never exposes secrets.
+> **Current status:** The Static Space is published at https://huggingface.co/spaces/mskazemi/robotops-research-explorer (public, `sdk: static`, `apache-2.0`; created and checked on 2026-10-28 from this starter). No Hugging Face Collection, model or dataset had been created for this track. On 2026-12-03 the Space was still public. It is updated by hand, so its copy can differ from this source. This guide does not initiate any HF upload and never exposes secrets.
 
 ## Why a Static Space first?
 
@@ -20,7 +20,7 @@ The starter demonstrates **four synthetic study concepts**, displays direct GitH
 
 ## Human-reviewed publication steps
 
-1. Read and review [#98](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/98), current [HF Static Space documentation](https://huggingface.co/docs/hub/spaces-sdks-static), the Space source and the repository [AGENTS.md](../../AGENTS.md).
+1. Read and review [#98](https://github.com/MSKazemi/robo-resilience-lab/issues/98), current [HF Static Space documentation](https://huggingface.co/docs/hub/spaces-sdks-static), the Space source and the repository [AGENTS.md](../../AGENTS.md).
 2. Confirm you have the appropriate HF account/organization permissions, repository license, accurate project name, approved visibility and no secret/personal content. If the owner is known and permitted, create a new **Static HTML** Space through the HF UI.
 3. Copy only the contents of the starter directory to the Space repo root (including `README.md` with `sdk: static` front matter and `index.html`). Do not upload a Kubernetes manifest, credentials or actual ROS recordings.
 4. Open the **real** `https://huggingface.co/spaces/OWNER/SPACE` returned by HF, verify its rendered app, mobile/keyboard interaction, static status and links. No invented Space URL should be written into source.
@@ -54,4 +54,4 @@ This is a local preview, **not proof that a Hugging Face Space exists**.
 - No claim of official affiliation with Hugging Face, TypeSafe, ROS or Open Robotics.
 - Any future interactive robotics simulator requires independent safety and resource controls, not merely an iframe or hosted model response.
 
-Contributor entry points: [epic #92](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/92) and [Space issue #98](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/98).
+Contributor entry points: [epic #92](https://github.com/MSKazemi/robo-resilience-lab/issues/92) and [Space issue #98](https://github.com/MSKazemi/robo-resilience-lab/issues/98).

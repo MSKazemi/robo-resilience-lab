@@ -24,6 +24,6 @@ python3 -m http.server 8001 --directory integrations/huggingface/spaces/robotops
 
 **No API credentials, model weights or GPU are needed.** Do not add HF/TypeSafe tokens to `index.html` or browser JavaScript; browser code is public. Never make this a physical robot controller.
 
-Research epic: https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/92
+Research epic: https://github.com/MSKazemi/robo-resilience-lab/issues/92
 
-Publishing and verification steps: https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/blob/main/docs/huggingface-robotops/SPACE-PUBLICATION.md (this path becomes available on `main` only after the review PRs merge).
+Publishing and verification steps: https://github.com/MSKazemi/robo-resilience-lab/blob/main/docs/huggingface-robotops/SPACE-PUBLICATION.md

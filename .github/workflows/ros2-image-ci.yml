@@ -7,6 +7,7 @@ on:
     paths:
       - ROS2/Dockerfile
       - scripts/test-ros2-image.sh
+      - scripts/test-ros2-pulse.sh
       - .github/workflows/ros2-image-ci.yml
   workflow_dispatch:
 
@@ -16,12 +17,17 @@ permissions:
 jobs:
   jazzy-image-smoke:
     name: Build image and verify local ROS messaging (amd64)
+    # Run only in public repositories; a private repository (or private copy) executes nothing.
+    if: github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - name: Checkout source (read-only)
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Build Jazzy image on amd64
         run: docker build --platform linux/amd64 --pull --file ROS2/Dockerfile --tag ros-jazzy-lab:local .
       - name: Check Jazzy, demo nodes, stress-ng and local talker/listener
         run: docker run --rm -i --platform linux/amd64 ros-jazzy-lab:local bash -s < scripts/test-ros2-image.sh
+      # Opt-in ros2_pulse pilot (issue #52), as the same non-root uid as the example pods.
+      - name: Check opt-in ros2_pulse probe, pulse-check and pulse-export (one container)
+        run: docker run --rm -i --platform linux/amd64 --user 1000:1000 ros-jazzy-lab:local bash -s < scripts/test-ros2-pulse.sh

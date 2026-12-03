@@ -1,16 +1,10 @@
 # Claude Code / Codex research development playbook
 
-> **One issue per contribution.** Read the current issue, root [AGENTS.md](../../AGENTS.md), [CONTRIBUTING.md](../../CONTRIBUTING.md), [CAPABILITIES.md](CAPABILITIES.md) and relevant actual source files. Do not regenerate work already present in the staged HF website PR. Humans review all changes; never autonomously publish or push to `main`.
+> **One issue per contribution.** Read the current issue, root [AGENTS.md](../../AGENTS.md), [CONTRIBUTING.md](../../CONTRIBUTING.md), [CAPABILITIES.md](CAPABILITIES.md) and relevant actual source files. Do not regenerate work already on `main` or in open [pull request #101](https://github.com/MSKazemi/robo-resilience-lab/pull/101). Humans review all changes; never autonomously publish or push to `main`.
 
 ## Reference architecture and boundaries
 
-Existing website (draft PR #90) has base animations and result registry. This extension adds four HF pages and a separate HF trace script:
-- `site/scenarios/hf-lerobot-dataset.html`
-- `site/scenarios/hf-jev-classifier.html`
-- `site/scenarios/hf-smolvla-libero.html`
-- `site/scenarios/hf-robotics-remote-inference.html`
-- `site/assets/hf-scenarios.js` (preauthored text, no model provider calls)
-- `integrations/huggingface/spaces/robotops-research-explorer/` (Static Space starter, **not published**).
+The base website, its four scenarios and the result registry are on `main`. Four proposed Hugging Face pages and their trace script are not; they remain in [pull request #101](https://github.com/MSKazemi/robo-resilience-lab/pull/101). The Static Space source is `integrations/huggingface/spaces/robotops-research-explorer/`; a copy is public on Hugging Face ([publication guide](SPACE-PUBLICATION.md)).
 
 Do not rename the repository, add generic React bundles without a proven need, copy arbitrary third-party robot art, or confuse website illustrations with a working HF/ROS2 integration.
 
@@ -91,10 +85,10 @@ No model upload, secrets or fabricated metrics.
 
 ## Before proposing a PR
 
-- Static checks: `python3 scripts/validate-site.py`, `node --check site/assets/hf-scenarios.js`, `python3 scripts/check-markdown-links.py` (follow existing known-issue policy).
+- Static checks: `python3 scripts/validate-site.py`, `python3 scripts/check-markdown-links.py` (follow existing known-issue policy).
 - Visual QA: desktop/mobile 360/390/768/1024/1440 px, keyboard focus, no-JS content, reduced motion, contrast and console errors **in an actual browser**.
 - For dataset/policy modifications: offline unit tests plus *conditional* official LeRobot API integration tests pinned to the version; never claim unrun GPU/robot tests passed.
 - For HF uploads: verify owner access, data/model license, read-only by default, no personal data, explicit user action/approval, and real repository URL.
 - For benchmark changes: raw run manifest, complete failures, seeds, model/dataset hashes, hardware/network details, confidence intervals and independent scientific review.
 
-No Claude or Codex agent is permitted to autonomously merge either staged PR, push to `main`, publish a public HF Space, launch paid Jobs or operate physical robot hardware.
+No Claude or Codex agent is permitted to autonomously merge a pull request, push to `main`, publish a public HF Space, launch paid Jobs or operate physical robot hardware.

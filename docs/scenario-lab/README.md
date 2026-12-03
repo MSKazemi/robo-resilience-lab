@@ -12,24 +12,27 @@ The site at [site/scenarios/](../../site/scenarios/index.html) provides interact
 
 | Scenario | Website page | Question | Collaboration | Dependency |
 | --- | --- | --- | --- | --- |
-| S1 beginner — fault triage | [DDS/QoS diagnosis](../../site/scenarios/ros2-fault-triage.html) | Can Jev improve diagnostics over rule baselines on synthetic held-out incidents? | [#84](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/84) | #74, #55, #59 |
-| S2 systems — placement | [Edge vs cloud](../../site/scenarios/edge-cloud-inference.html) | Is structured advice useful after hard eligibility, network and action freshness constraints? | [#85](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/85) | #62, #60, #61 |
-| S3 LLM agents — screening | [Agent skill safety](../../site/scenarios/robot-agent-safety.html) | Does Jev advisory screening augment independently enforced simulator policies? | [#86](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/86) | #64, #55, #59 |
-| S4 fleet research — dispatch | [Multi-robot scheduling](../../site/scenarios/multi-robot-scheduling.html) | Does Jev ranking of prequalified simulated robots improve fit/fairness? | [#87](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/87) | #69, #60, #59 |
+| S1 beginner — fault triage | [DDS/QoS diagnosis](../../site/scenarios/ros2-fault-triage.html) | Can Jev improve diagnostics over rule baselines on synthetic held-out incidents? | [#84](https://github.com/MSKazemi/robo-resilience-lab/issues/84) | #74, #55, #59 |
+| S2 systems — placement | [Edge vs cloud](../../site/scenarios/edge-cloud-inference.html) | Is structured advice useful after hard eligibility, network and action freshness constraints? | [#85](https://github.com/MSKazemi/robo-resilience-lab/issues/85) | #62, #60, #61 |
+| S3 LLM agents — screening | [Agent skill safety](../../site/scenarios/robot-agent-safety.html) | Does Jev advisory screening augment independently enforced simulator policies? | [#86](https://github.com/MSKazemi/robo-resilience-lab/issues/86) | #64, #55, #59 |
+| S4 fleet research — dispatch | [Multi-robot scheduling](../../site/scenarios/multi-robot-scheduling.html) | Does Jev ranking of prequalified simulated robots improve fit/fairness? | [#87](https://github.com/MSKazemi/robo-resilience-lab/issues/87) | #69, #60, #59 |
+
+**E08 embodied agent mobility (proposed):** [seven-phase study plan](agent-mobility.md) · [offline mission-state handoff simulator](../../examples/cloud-robotics/agent-mobility/README.md) · [research issue #104](https://github.com/MSKazemi/robo-resilience-lab/issues/104). Simulation only: nothing moves between processes or machines, and no result is measured.
 
 **Future ideas:** ROS 2 incident routing, VLA checkpoint/embodiment compatibility review and more. Do not create large numbers of thin placeholder pages to target keywords.
 
 ### Reproducible results
 
 - [Website evidence board](../../site/scenarios/results.html)
-- [Machine-readable initial registry](../../site/scenarios/data/experiments.json): eight `planned` records in the stacked Hugging Face extension; every performance value is **null**.
+- [Machine-readable initial registry](../../site/scenarios/data/experiments.json): eight `planned` records; every performance value is **null**.
 - [Result publication / peer-review contract](RESULTS-PUBLICATION.md)
-- [#88 Results and reproducibility](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/88)
+- [#88 Results and reproducibility](https://github.com/MSKazemi/robo-resilience-lab/issues/88)
+- [#75 Jev benchmark protocol](https://github.com/MSKazemi/robo-resilience-lab/issues/75); [#60 general experiment manifest](https://github.com/MSKazemi/robo-resilience-lab/issues/60)
+
 ## Hugging Face research extension (four additional scenarios)
 
-The [Hugging Face RobotOps track](../huggingface-robotops/README.md) adds **four** detailed research pages: [S5 LeRobotDataset v3](../../site/scenarios/hf-lerobot-dataset.html), [S6 Jev vs HF classifier](../../site/scenarios/hf-jev-classifier.html), [S7 SmolVLA/LIBERO](../../site/scenarios/hf-smolvla-libero.html), [S8 remote LeRobot inference](../../site/scenarios/hf-robotics-remote-inference.html). They share the original animation framework and evidence registry, and have tasks [#93–#96](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/92), alongside a [Static HF Space template](../../integrations/huggingface/spaces/robotops-research-explorer/) and [model/dataset-card work](../../integrations/huggingface/templates/). All results remain **N/A** and no Space has been published.
+The [Hugging Face RobotOps track](../huggingface-robotops/README.md) adds **four** detailed research pages: [S5 LeRobotDataset v3](../../site/scenarios/hf-lerobot-dataset.html), [S6 Jev vs HF classifier](../../site/scenarios/hf-jev-classifier.html), [S7 SmolVLA/LIBERO](../../site/scenarios/hf-smolvla-libero.html), [S8 remote LeRobot inference](../../site/scenarios/hf-robotics-remote-inference.html). They share the original animation framework and evidence registry, and have tasks [#93–#96](https://github.com/MSKazemi/robo-resilience-lab/issues/92), alongside a [Static HF Space template](../../integrations/huggingface/spaces/robotops-research-explorer/) and [model/dataset-card work](../../integrations/huggingface/templates/). All results remain **N/A** and no Space has been published.
 
-- [#75 Jev benchmark protocol](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/75); [#60 general experiment manifest](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/60)
 
 ### Build and review
 
@@ -48,9 +51,9 @@ The script validator verifies metadata, internal links, sitemap and registry sta
 
 ### Contribute
 
-- [Epic #83](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/83): track the overall program.
-- [#84](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/84) and [#89](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/89) welcome beginners; scoped language/fixture/UX tasks need no robot or cloud account.
-- [Claude Code / Codex playbook](CLAUDE-DEVELOPMENT-PLAYBOOK.md) covers issue-first development and review.
+- [Epic #83](https://github.com/MSKazemi/robo-resilience-lab/issues/83): track the overall program.
+- [#84](https://github.com/MSKazemi/robo-resilience-lab/issues/84) and [#89](https://github.com/MSKazemi/robo-resilience-lab/issues/89) welcome beginners; scoped language/fixture/UX tasks need no robot or cloud account.
+- [AI-assisted contribution tutorial](../AI_ASSISTED_CONTRIBUTING.md) covers issue-first development and review with Claude Code or Codex.
 - [Student discoverability & SEO plan](SEO-CONTENT-PLAN.md) covers page intent and evidence-based growth.
 
 Observe root [AGENTS.md](../../AGENTS.md), [CONTRIBUTING.md](../../CONTRIBUTING.md) and [SAFETY.md](../../SAFETY.md). No autonomous push to `main`, merged PR, live robot actuation, unapproved cloud bills or secret/data publishing.

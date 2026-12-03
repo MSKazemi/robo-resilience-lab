@@ -4,37 +4,36 @@
 
 You do **not** need to be an AI expert, use both tools, or pay for an agent to contribute. You can also follow [CONTRIBUTING.md](../CONTRIBUTING.md) with your normal editor. Claude Code and Codex are **coding agents**: they can inspect checked-out repository files, suggest edits, write patches, run permitted commands, and help you prepare a pull request. They can make mistakes. **You own the result and must review it.**
 
-Both tools use our shared [AGENTS.md](../AGENTS.md) instructions: Codex reads it directly, while [CLAUDE.md](../CLAUDE.md) imports it for Claude Code. The guide below provides the human workflow; the short rules stay separate so each agent session has only the context it needs.
+Both tools use our shared [AGENTS.md](../AGENTS.md) instructions: Codex reads it directly, while Claude Code reads a `CLAUDE.md` file: create one yourself in your checkout containing the single line `@AGENTS.md` so Claude Code imports the shared rules (keep it local; do not commit it). The guide below provides the human workflow; the short rules stay separate so each agent session has only the context it needs.
 
 ## Choose a small, open issue
 
-Start with one of the current [good first issues](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/labels/good%20first%20issue) or [help-wanted tasks](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/labels/help%20wanted). Read the actual issue and its acceptance criteria. Comment politely that you would like to work on it, and check for other active PRs before spending time.
+Start with one of the current [good first issues](https://github.com/MSKazemi/robo-resilience-lab/labels/good%20first%20issue) or [help-wanted tasks](https://github.com/MSKazemi/robo-resilience-lab/labels/help%20wanted). Read the actual issue and its acceptance criteria. Comment politely that you would like to work on it, and check for other active PRs before spending time.
 
 Suggested starting points (only if still open):
 
 | Issue | Task | What you need |
 |---|---|---|
-| [#25](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/25) | Fix broken monitoring screenshot links and alt text | Markdown and file inspection |
-| [#24](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/24) | Clarify ROS 2 tutorial filenames/namespace and current stress workload | Markdown and basic Kubernetes concepts |
-| [#55](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/55) | CPU-only simulated ROS 2 observation/action contract and mock policy | Beginner coding; check the issue for the tools it needs |
-| [#29](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/29) | Add offline Kubernetes manifest validation | Kubernetes YAML and CI |
+| [#89](https://github.com/MSKazemi/robo-resilience-lab/issues/89) | Student scenario usability, accessibility and search audit | A browser, basic HTML/accessibility knowledge |
+| [#77](https://github.com/MSKazemi/robo-resilience-lab/issues/77) | Offline CI checks for Jev JSON fixtures and Markdown links | Python or GitHub Actions; wait until draft PR [#76](https://github.com/MSKazemi/robo-resilience-lab/pull/76) has landed |
+| [#93](https://github.com/MSKazemi/robo-resilience-lab/issues/93) | Synthetic ROS 2 episodes checked before a LeRobotDataset v3 conversion | Beginner Python. A SYNTHETIC metadata contract already exists in [`examples/lerobot-data-quality/`](../examples/lerobot-data-quality/README.md) (it does not write or reload a real v3 dataset); extend it rather than duplicating |
 
-Issue #25 already has an open PR ([#36](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/pull/36)). Coordinate there, or pick another issue, rather than opening a duplicate.
+Issues change quickly. Before you start, read the live issue and check its linked pull requests, so you do not duplicate work that is already open or merged. The lab's first community contributions (the glossary, the quickstart cleanup and the monitoring screenshots) are listed in [CONTRIBUTORS.md](../CONTRIBUTORS.md).
 
 A documentation-only contribution does not require launching Vagrant. The historical full VM profile needs approximately **30 GB VM RAM and 18 vCPUs**.
 
 ## Step 1 — Fork, clone, and make a branch
 
-On GitHub click **Fork** on the [project repository](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment). Clone **your fork**, not the original repository (replace `YOUR_GITHUB_USERNAME`):
+On GitHub click **Fork** on the [project repository](https://github.com/MSKazemi/robo-resilience-lab). Clone **your fork**, not the original repository (replace `YOUR_GITHUB_USERNAME`):
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/Vagrant-Kubernetes-ROS2-Deployment.git
-cd Vagrant-Kubernetes-ROS2-Deployment
-git switch -c docs/issue-25-monitoring-images
+git clone https://github.com/YOUR_GITHUB_USERNAME/robo-resilience-lab.git
+cd robo-resilience-lab
+git switch -c docs/issue-NNN-short-description
 git status --short
 ```
 
-Choose a branch name that matches **your** issue. The existing repository name is used here; a rename to `ros2-kubernetes-lab` is **proposed but has not happened**.
+Choose a branch name that matches **your** issue. The repository is named `robo-resilience-lab`; older links and clones may still use previous names. `ros2-kubernetes-lab` still redirects here. `Vagrant-Kubernetes-ROS2-Deployment` does **not**: that name now belongs to a separate, archived repository, so update any remote or link that still uses it.
 
 If you have write access to the original repository or use a connected cloud agent, you can work in its own feature branch instead of forking. In either case, **never make your contribution directly on `main`**.
 
@@ -50,7 +49,7 @@ claude --version
 claude
 ```
 
-Follow the sign-in prompts and permission requests. The official [Claude Code quickstart](https://code.claude.com/docs/en/quickstart) recommends native installation for many platforms; use its instructions if you do not want the npm option. Claude Code reads [CLAUDE.md](../CLAUDE.md), which explicitly imports [AGENTS.md](../AGENTS.md).
+Follow the sign-in prompts and permission requests. The official [Claude Code quickstart](https://code.claude.com/docs/en/quickstart) recommends native installation for many platforms; use its instructions if you do not want the npm option. Claude Code reads a local, uncommitted `CLAUDE.md` that imports [AGENTS.md](../AGENTS.md) (see the note at the top of this guide).
 
 ### Option B: OpenAI Codex
 
@@ -69,7 +68,7 @@ Follow the interactive sign-in instructions for your account, or the official se
 Inside **Claude Code or Codex**, paste the following message, substituting your actual issue number:
 
 ```text
-I want to contribute to issue #25 in this repository.
+I want to contribute to issue #NNN in this repository.
 Read AGENTS.md, the CONTRIBUTING guide, the issue body and its acceptance criteria.
 If you cannot access the GitHub issue, ask me to paste its contents; do not guess.
 Inspect only the files needed for the issue.
@@ -85,7 +84,7 @@ Why this works: the agent gets **a bounded issue**, **current repository rules**
 After reviewing the plan, prompt:
 
 ```text
-Proceed with the approved change for issue #25 only.
+Proceed with the approved change for issue #NNN only.
 Keep the patch small. Update related documentation if needed.
 Do not change the license, rename the repository, push commits,
 disable safety checks, or claim full ROS/DDS integration was tested.
@@ -144,13 +143,13 @@ Once your changes are reviewed:
 ```bash
 git status --short
 git add path/to/changed-file.md
-git commit -m "docs: clarify monitoring screenshot references"
-git push -u origin docs/issue-25-monitoring-images
+git commit -m "docs: short description of your change"
+git push -u origin docs/issue-NNN-short-description
 ```
 
 Replace the example path, commit message, and branch name with yours; stage only your intended files. Open your fork on GitHub and select **Compare & pull request**, targeting the original repository's `main` branch.
 
-In the PR describe the **problem and fix**, link the issue (`Fixes #25` only if fully solved), name the **checks you actually ran**, list untested steps, and disclose the AI assistance using the PR template. Prefer small PRs—**one issue per PR**.
+In the PR describe the **problem and fix**, link the issue (`Fixes #NNN` only if fully solved), name the **checks you actually ran**, list untested steps, and disclose the AI assistance using the PR template. Prefer small PRs—**one issue per PR**.
 
 A human maintainer will review the result. Do not ask your coding agent to merge or close other issues without explicit permission.
 
@@ -164,7 +163,7 @@ A human maintainer will review the result. Do not ask your coding agent to merge
 | Agent wants to run `vagrant up` on a small laptop | Decline; use static checks and document the missing integration test |
 | Agent cannot push your branch | Push manually with Git, or authenticate `gh` only if you decide to use it |
 | Agent opens many PRs or edits `main` | Stop; create a dedicated branch, review the diff and isolate one issue |
-| Agent instructions seem missing | From the repo root, ask it to summarize `AGENTS.md`; for Claude Code, check `/context` and `CLAUDE.md` |
+| Agent instructions seem missing | From the repo root, ask it to summarize `AGENTS.md`; for Claude Code, check `/context` and that your local `CLAUDE.md` contains `@AGENTS.md` |
 
 ## Ground rules for AI contributions
 

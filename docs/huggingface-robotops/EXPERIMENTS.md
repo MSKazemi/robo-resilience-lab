@@ -64,4 +64,4 @@
 
 ## Results board
 
-The site-wide [results registry](../../site/scenarios/results.html) includes four additional HF tracks, all `planned` and every numerical `result` **null**. Evidence submission policy: [results publication](../scenario-lab/RESULTS-PUBLICATION.md) and [issue #88](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/88). New metrics may appear only after real raw data, immutable artifact and independent review.
+The site-wide [results registry](../../site/scenarios/results.html) on `main` does not yet list these four tracks; the proposed `planned` entries remain in [pull request #101](https://github.com/MSKazemi/robo-resilience-lab/pull/101). Evidence submission policy: [results publication](../scenario-lab/RESULTS-PUBLICATION.md) and [issue #88](https://github.com/MSKazemi/robo-resilience-lab/issues/88). New metrics may appear only after real raw data, immutable artifact and independent review.
