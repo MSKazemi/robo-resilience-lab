@@ -1,6 +1,6 @@
 # Jev + ROS 2 + Kubernetes — Cloud–Edge Decision Intelligence Lab
 
-> **Status (2026-10-27; links and repository status notes updated 2026-12-03): research design and documentation only. No Jev adapter, benchmark, runtime demo, robot actuation, or integration test has been implemented by these documents.** The TypeSafe API field names and limitations described here date from 2026-10-27 and were not re-checked on 2026-12-03.
+> **Status (2026-10-27; links and repository status notes updated 2026-12-03): research design and documentation only. No Jev adapter, benchmark, runtime demo, robot actuation, or integration test has been implemented by these documents.** On 2026-12-03 the endpoint, the request fields, the `Choice`, `Noul` and `Score` answer types and the listed limitations were compared with TypeSafe's public documentation and still matched. Those pages now show `jev-1.14.0` examples, and the linked 1.13 limitations address redirects to the current page. No API call was made.
 >
 > This is an independent educational experiment in the [ROS 2 on Kubernetes Lab](../../../README.md), **not** an official TypeSafe project or an approved safety-critical robot controller.
 
