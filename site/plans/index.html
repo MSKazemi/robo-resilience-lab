@@ -30,7 +30,7 @@
 <meta name="twitter:title" content="Roadmap: 90-day plan for ROS 2 on Kubernetes">
 <meta name="twitter:description" content="Four phases and the release gates between a historical lab and a verified one. A proposal, not a promise.">
 <meta name="twitter:image" content="https://mskazemi.com/robo-resilience-lab/assets/social-card.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Roadmap: 90-day plan for ROS 2 on Kubernetes","description":"Four phases, the issues behind each, and the release gates for the ROS 2 Kubernetes Lab. A proposal, not a promise.","url":"https://mskazemi.com/robo-resilience-lab/plans/","isAccessibleForFree":true,"dateModified":"2026-10-29","author":{"@type":"Person","name":"Mohsen Seyedkazemi Ardebili"},"about":[{"@type":"Thing","name":"ROS 2"},{"@type":"Thing","name":"Kubernetes"},{"@type":"Thing","name":"DDS"}],"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Days 1 to 14: define the reference path","url":"https://mskazemi.com/robo-resilience-lab/plans/define-reference-path.html"},{"@type":"ListItem","position":2,"name":"Days 15 to 30: make it runnable and safe","url":"https://mskazemi.com/robo-resilience-lab/plans/runnable-and-safe.html"},{"@type":"ListItem","position":3,"name":"Days 31 to 60: package and document","url":"https://mskazemi.com/robo-resilience-lab/plans/package-and-document.html"},{"@type":"ListItem","position":4,"name":"Days 61 to 90: grow with evidence","url":"https://mskazemi.com/robo-resilience-lab/plans/grow-with-evidence.html"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lab","item":"https://mskazemi.com/robo-resilience-lab/"},{"@type":"ListItem","position":2,"name":"Roadmap","item":"https://mskazemi.com/robo-resilience-lab/plans/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Roadmap: 90-day plan for ROS 2 on Kubernetes","description":"Four phases, the issues behind each, and the release gates for the ROS 2 Kubernetes Lab. A proposal, not a promise.","url":"https://mskazemi.com/robo-resilience-lab/plans/","isAccessibleForFree":true,"dateModified":"2026-12-03","author":{"@type":"Person","name":"Mohsen Seyedkazemi Ardebili"},"about":[{"@type":"Thing","name":"ROS 2"},{"@type":"Thing","name":"Kubernetes"},{"@type":"Thing","name":"DDS"}],"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Days 1 to 14: define the reference path","url":"https://mskazemi.com/robo-resilience-lab/plans/define-reference-path.html"},{"@type":"ListItem","position":2,"name":"Days 15 to 30: make it runnable and safe","url":"https://mskazemi.com/robo-resilience-lab/plans/runnable-and-safe.html"},{"@type":"ListItem","position":3,"name":"Days 31 to 60: package and document","url":"https://mskazemi.com/robo-resilience-lab/plans/package-and-document.html"},{"@type":"ListItem","position":4,"name":"Days 61 to 90: grow with evidence","url":"https://mskazemi.com/robo-resilience-lab/plans/grow-with-evidence.html"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lab","item":"https://mskazemi.com/robo-resilience-lab/"},{"@type":"ListItem","position":2,"name":"Roadmap","item":"https://mskazemi.com/robo-resilience-lab/plans/"}]}]}</script>
 </head><body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="docs-nav"><div class="sc-shell docs-nav-inner">
@@ -41,7 +41,7 @@
 <nav class="sc-breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span>Roadmap</nav>
 <span class="sc-kicker">90-day plan</span>
 <h1>From a historical lab to a verified one</h1>
-<p class="sc-lead">Today the lab has a Jazzy image whose talker and listener work inside one container, and a historical three-VM cluster. This plan is how it earns the claim that ROS 2 messages cross between Kubernetes nodes. Each of the four phases has its own page.</p>
+<p class="sc-lead">Today the lab has a Jazzy image whose talker and listener work inside one container, a small kind demo that delivers messages across two workers, and a historical three-VM cluster. This plan is how it turns that first result into a supported claim that ROS 2 messages cross between Kubernetes nodes. Each of the four phases has its own page.</p>
 <div class="sc-hero-meta"><span class="sc-pill sc-pill--amber">Proposal · planning targets, not promises</span><span class="sc-pill">Source: docs/ROADMAP-2026.md</span></div>
 </div></section>
 
@@ -51,7 +51,7 @@
 <div class="sc-grid sc-grid--3">
 <div class="sc-panel"><span class="lab-chip lab-chip--done">Container tested</span><h3>ROS 2 Jazzy image</h3><p>A Jazzy / Ubuntu 24.04 image builds in CI, and a talker and listener exchange messages <strong>inside one container</strong>. This does not show messages crossing Kubernetes pods or workers.</p></div>
 <div class="sc-panel"><span class="lab-chip lab-chip--legacy">Legacy</span><h3>Three-VM Vagrant cluster</h3><p>The original lab uses ROS 2 Foxy (end of life), Kubernetes 1.29 and Weave Net. It stays as a historical example and needs about 30 GB of VM memory.</p></div>
-<div class="sc-panel"><span class="lab-chip lab-chip--planned">Not yet verified</span><h3>Messages across workers</h3><p>No check yet proves a ROS 2 message travels between different Kubernetes nodes on a modern profile. The whole plan exists to earn that proof.</p></div>
+<div class="sc-panel"><span class="lab-chip lab-chip--done">Kind demo only</span><h3>Messages across workers</h3><p>A script checks that messages travel between two workers of a small kind cluster (see the <a href="https://github.com/MSKazemi/robo-resilience-lab/blob/main/docs/KIND-DEMO.md">kind demo guide</a>). This is not shown for other network plugins, several machines or the Vagrant lab.</p></div>
 </div>
 </div></section>
 
@@ -90,7 +90,7 @@
 <li data-step-text><button type="button"><b>Package and document</b><span>A truthful README, reproducible benchmarks, versioned tutorials and a first release, only after validation. Issues #17, #18, #19, #20.</span></button></li>
 <li data-step-text><button type="button"><b>Grow with evidence</b><span>Share the demo, triage real user reports and keep naming and links consistent. Issues #21, #22.</span></button></li>
 </ol>
-<p class="lab-anim__note">The gate sits at the end of phase 2: a clean host runs the supported install, shows messages between different workers and passes the documented verification. Until then the modern quickstart stays unpublished.</p>
+<p class="lab-anim__note">The gate sits at the end of phase 2: a clean host runs the supported install, shows messages between different workers and passes the documented verification. Until then no supported modern quickstart is claimed.</p>
 </figure>
 </div></section>
 

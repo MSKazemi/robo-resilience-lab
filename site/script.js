@@ -32,7 +32,7 @@ async function copyText(text) {
 const lab = document.getElementById("labWindow"), desc = document.getElementById("diagramDescription");
 const modes = {
   infra: "One control plane and two worker VMs in the historical VirtualBox network. Diagram is illustrative, not live telemetry.",
-  dds: "Study ROS 2 communication and DDS discovery. Cross-worker message delivery has not yet been validated.",
+  dds: "Study ROS 2 communication and DDS discovery. Cross-worker message delivery has been recorded only with the lightweight kind demo.",
   observe: "Explore historical Prometheus and Grafana configurations. This is not live monitoring."
 };
 if (lab && desc) {
