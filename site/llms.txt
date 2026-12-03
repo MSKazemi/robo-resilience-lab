@@ -6,7 +6,8 @@
 
 - Container tested: a ROS 2 Jazzy / Ubuntu 24.04 image builds in CI and a talker and listener exchange messages inside one container.
 - Legacy: the Vagrant cluster and the root-level Kubernetes manifests use ROS 2 Foxy (end of life), Kubernetes 1.29 and Weave Net. `ROS2/ros_dep_1.yaml` starts a stress-ng workload, not a talker/listener.
-- Not yet verified: ROS 2 messages crossing between Kubernetes pods or worker nodes on a modern profile (tracked in issue #14).
+- Cross-worker verified, one profile only: a lightweight kind demo delivers messages from a talker to a listener on two different workers (https://github.com/MSKazemi/robo-resilience-lab/blob/main/docs/KIND-DEMO.md).
+- Not yet verified: cross-worker delivery on the Vagrant lab, other network plugins or multiple machines (related issues #14 and #15).
 - The research scenarios are proposals. No Jev integration, model benchmark, real robot control or measured result is published.
 
 ## Start here
