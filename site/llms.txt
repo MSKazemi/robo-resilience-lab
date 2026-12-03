@@ -38,6 +38,14 @@
 - [Fair multi-robot task dispatch](https://mskazemi.com/robo-resilience-lab/scenarios/multi-robot-scheduling.html)
 - [Results registry](https://mskazemi.com/robo-resilience-lab/scenarios/results.html): every primary outcome is empty until human-reviewed raw evidence exists.
 
+## Hugging Face research scenarios (proposals, not measured)
+
+- [ROS 2 episodes to LeRobotDataset v3](https://mskazemi.com/robo-resilience-lab/scenarios/hf-lerobot-dataset.html): checks that robot episode data should pass before it is published to the Hub.
+- [Jev compared with Hugging Face classifiers](https://mskazemi.com/robo-resilience-lab/scenarios/hf-jev-classifier.html): rules, a pinned open classifier and optional hosted Jev for ROS 2 fault triage.
+- [SmolVLA in the LIBERO simulator](https://mskazemi.com/robo-resilience-lab/scenarios/hf-smolvla-libero.html): what evidence would show that a policy completes a simulated task.
+- [LeRobot remote policy inference](https://mskazemi.com/robo-resilience-lab/scenarios/hf-robotics-remote-inference.html): action freshness and failure handling across edge and Kubernetes.
+- [Static Hugging Face Space](https://huggingface.co/spaces/mskazemi/robotops-research-explorer): a static page with synthetic examples; it runs no model.
+
 ## Source and identity
 
 - Repository: https://github.com/MSKazemi/robo-resilience-lab
