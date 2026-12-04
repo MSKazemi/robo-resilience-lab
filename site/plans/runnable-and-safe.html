@@ -50,7 +50,7 @@
 <p class="sc-intro"><code>make demo</code>, <code>make verify</code> and <code>make clean</code> run the lightweight kind demo. Read the <a href="https://github.com/MSKazemi/robo-resilience-lab/blob/main/docs/KIND-DEMO.md">kind demo guide</a> for requirements and limits.</p>
 <div class="sc-grid sc-grid--3">
 <div class="sc-panel"><span class="lab-chip lab-chip--done">Kind demo only</span><h3>Three make targets</h3><p>They drive a small kind cluster that runs inside containers. Issue #16 stays open: whether it fits an 8 to 12 GB laptop is untested. The Vagrant lab stays for the full three-VM setup.</p></div>
-<div class="sc-panel"><span class="lab-chip lab-chip--planned">Changed, not run on the lab</span><h3>Safer defaults in the monitoring script</h3><p>The script no longer creates a <code>cluster-admin</code> dashboard account or applies <code>chmod -R 777</code> to host storage folders. It has not been run from start to finish since that change.</p></div>
+<div class="sc-panel"><span class="lab-chip lab-chip--planned">Changed, not run on the lab</span><h3>Safer defaults in the monitoring script</h3><p>The script no longer creates a <code>cluster-admin</code> dashboard account or applies <code>chmod -R 777</code> to host storage folders. It has run from start to finish on a temporary one-node cluster, not on the Vagrant lab. As a lab-only shortcut, Metrics Server skips the node certificate check.</p></div>
 <div class="sc-panel"><span class="lab-chip lab-chip--planned">Not yet passed</span><h3>The quickstart gate</h3><p>A supported modern quickstart waits for one gate. Nothing has passed it yet; the kind demo is a lab experiment, not that quickstart.</p></div>
 </div>
 </div></section>
@@ -116,7 +116,7 @@
 <div class="sc-panel"><h3>Where the plan stands</h3>
 <ul>
 <li>Headlamp with a read-only login and short-lived tokens is in the script. It was tried on a temporary kind cluster, not on the Vagrant lab (#4).</li>
-<li>Storage folders are no longer world-writable; this has not been checked on a running lab. Secrets handling, pinned installs (Metrics Server still comes from <code>latest</code>) and test CI remain (#6).</li>
+<li>Storage folders are no longer world-writable; this has not been checked on the Vagrant lab. Secrets handling, pinned installs (Metrics Server still comes from <code>latest</code>) and test CI remain (#6).</li>
 <li>A UI smoke check on the lab and a ROS integration check before either is called done.</li>
 </ul></div>
 </div>

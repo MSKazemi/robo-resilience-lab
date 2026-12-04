@@ -36,19 +36,11 @@ This project uses Vagrant alongside bash scripts to automate the creation and co
 
 ### Metrics Server
 
-The Metrics Server is a scalable, efficient source of container resource metrics for Kubernetes built-in autoscaling pipelines. The Metrics Server plays a crucial role in Kubernetes monitoring and management systems due to its ability to provide core metrics about clusters, which include metrics on CPU and memory usage for nodes and pods. The Metrics Server is installed using a direct `kubectl apply -f` command, fetching the latest components from the official GitHub repository.
+The Metrics Server is a source of CPU and memory metrics for nodes and pods, used by `kubectl top` and by Kubernetes autoscaling. `monitoring.sh` installs the latest release from the official GitHub repository with `kubectl apply -k`, adding one argument, `--kubelet-insecure-tls`.
 
-```shell
-vagrant ssh controlplane
-kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
-```
+> **Lab only: kubelet certificates are not verified.** kubeadm gives each kubelet a self-signed serving certificate by default, and without this argument Metrics Server did not become ready in the [2026-12-04 test](#verification-status). With it, traffic to the kubelet is still encrypted, but Metrics Server cannot tell whether it reached the real kubelet. Do not use this setting on a shared or production cluster; set up [signed kubelet serving certificates](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/#kubelet-serving-certs) there.
 
-or
-
-```shell
-vagrant ssh controlplane
-kubectl apply -f https://raw.githubusercontent.com/techiescamp/kubeadm-scripts/main/manifests/metrics-server.yaml
-```
+To install it by hand, run the "Install Metrics Server" section of [`monitoring.sh`](./monitoring.sh) inside the `controlplane` VM.
 
 ### Headlamp web UI
 
@@ -275,7 +267,18 @@ The Grafana screenshots below show node metrics, per-pod network traffic, and Ku
 - Browser login with a viewer token worked: pods were listed and the Secrets page showed "No permissions". The login cookie was `HttpOnly`, `SameSite=Strict`, with a one-hour lifetime.
 - The first run logged two errors because Headlamp could not create its plugin directories on the read-only filesystem. The `/home/headlamp/.config` volume was added and the errors did not recur. On a fresh cluster with the final files, startup (no error or warning lines), the proxy requests, browser login and token revocation gave the same results; the full set of 22 permission checks was not repeated (the RBAC rules did not change).
 
-Not run: the Vagrant cluster, the SSH tunnel, `monitoring.sh` as a whole, and Kubernetes versions other than 1.29.14. The Headlamp version and image digest were read from the GitHub releases of `kubernetes-sigs/headlamp` and the `ghcr.io` registry on 2026-11-20.
+Not run in that test: the Vagrant cluster, the SSH tunnel, `monitoring.sh` as a whole (see the next entry), and Kubernetes versions other than 1.29.14. The Headlamp version and image digest were read from the GitHub releases of `kubernetes-sigs/headlamp` and the `ghcr.io` registry on 2026-11-20.
+
+**`monitoring.sh` from start to finish, run on 2026-12-04** with kind v0.33.0 and one `kindest/node:v1.29.14` node labelled `kubernetes.io/hostname=controlplane` (as `pv.yaml` requires), the files copied to `/home/vagrant/codes`, and a stand-in for `sudo`, which the node image lacks:
+
+- The script on `main` at `b9b8e82` exited 1 at the chart install: Helm 4.3.0 rejected `.spec.storage.volumeClaimTemplate.selector` ("field not declared in schema"). Two misplaced `selector: {}` lines were removed from the values file; `tests/test_monitoring_values.py` now checks for this.
+- With only that fix, the script exited 0, but Metrics Server (v0.9.1) never became ready: the kubelet certificate has no IP subject alternative name. In that run Grafana could query Prometheus.
+- With the fix and `--kubelet-insecure-tls`, on a fresh cluster the script exited 0 (425 s, images downloaded during the run), and a second run exited 0 (27 s) without replacing the Metrics Server pod.
+- Metrics Server became ready, `kubectl top nodes` returned values, and a temporary HorizontalPodAutoscaler read CPU use.
+- Prometheus `/-/ready` and Grafana `/api/health` returned 200 on NodePorts 30090 and 30000, three PersistentVolumeClaims were `Bound`, and no pod restarted.
+- 14 of 19 Prometheus targets were up. Down: kube-controller-manager, kube-etcd, kube-proxy, kube-scheduler, and the custom job `mohsen-app` (`192.168.56.10:8744`), which this script does not deploy.
+
+Not run: the Vagrant cluster, Weave Net, worker nodes, and the SSH tunnel.
 
 **kube-prometheus-stack chart (earlier run).** What was actually run (Helm v4.3.1, kubeconform v0.8.0, kind v0.33.0 with Kubernetes 1.37 node image, chart `prometheus-community/kube-prometheus-stack` **92.16.1**, app v0.94.2):
 
@@ -286,7 +289,7 @@ Not run: the Vagrant cluster, the SSH tunnel, `monitoring.sh` as a whole, and Ku
 - Fixed during testing: the pinned admission certgen image (an ingress-nginx image from 2022) rejects the `--secret-type` flag that chart 92.x passes, so the install hung at the admission hook. The chart's own image (`jkroepke/kube-webhook-certgen:1.11.0`) is now pinned in the values file.
 - Not verified on the lab's Kubernetes 1.29 cluster. The chart declares `kubeVersion >=1.25.0-0`.
 
-`monitoring.sh` now pins the chart to `--version 92.16.1`, the version checked above (override with `KPS_CHART_VERSION=<version>`). The newest release on 2026-11-20 is 93.4.1, a new major version; it is not pinned because the values file has not been re-checked against it. `monitoring.sh` as a whole has not been re-run. On 2026-12-04 its Helm install steps were run twice in a fresh `ubuntu:22.04` container (Helm v4.3.0 installed; an unexpected key fingerprint was rejected), followed by its chart repository steps and a `helm template` of chart 92.16.1 for Kubernetes 1.29.0. Nothing was installed into a cluster with that Helm.
+`monitoring.sh` now pins the chart to `--version 92.16.1`, the version checked above (override with `KPS_CHART_VERSION=<version>`). The newest release on 2026-11-20 is 93.4.1, a new major version; it is not pinned because the values file has not been re-checked against it. For the later run of the whole script, see the entry above.
 
 ## Access URLs and Credentials
 

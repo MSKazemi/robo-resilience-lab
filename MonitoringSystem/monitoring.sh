@@ -11,9 +11,10 @@
 #     MonitoringSystem/README.md ("Headlamp web UI").
 #   * The legacy Dashboard v2.7.0 manifest is installed only when
 #     INSTALL_LEGACY_DASHBOARD=1 is set; it no longer creates admin-user.
+#   * LAB ONLY exception: Metrics Server does not verify kubelet certificates.
 #
-# This script has not been run end to end since the Headlamp change. Parts of
-# it were tested separately; see "Verification status" in
+# Run from start to finish on a one-node kind cluster (Kubernetes 1.29.14) on
+# 2026-12-04, not on the Vagrant lab; see "Verification status" in
 # MonitoringSystem/README.md.
 set -euo pipefail
 
@@ -28,8 +29,34 @@ echo "Installing monitoring tools"
 
 # Install Metrics Server
 # NOTE: `latest` is unpinned; pin a version compatible with the cluster minor when known.
-echo "Installing Metrics Server"
-kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+# LAB ONLY: --kubelet-insecure-tls makes Metrics Server skip verification of the
+# kubelet serving certificate. kubeadm gives kubelets self-signed certificates by
+# default, so without this flag Metrics Server does not become ready. Traffic is
+# still encrypted, but Metrics Server cannot tell whether it reached the real
+# kubelet. Do not copy this to a shared or production cluster; use signed kubelet
+# serving certificates there.
+echo "Installing Metrics Server (lab only: kubelet certificate checks are skipped)"
+metrics_dir="$(mktemp -d)"
+cat > "$metrics_dir/kustomization.yaml" <<'METRICS_KUSTOMIZE'
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+patches:
+  - target:
+      kind: Deployment
+      name: metrics-server
+      namespace: kube-system
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --kubelet-insecure-tls
+METRICS_KUSTOMIZE
+kubectl apply -k "$metrics_dir"
+rm -rf "$metrics_dir"
+if ! kubectl -n kube-system rollout status deployment/metrics-server --timeout=5m; then
+  echo "WARNING: Metrics Server did not become ready; check 'kubectl -n kube-system logs deployment/metrics-server'" >&2
+fi
 
 # Install Headlamp (pinned image digest, ClusterIP Service, no cluster-admin)
 echo "Installing Headlamp web UI"

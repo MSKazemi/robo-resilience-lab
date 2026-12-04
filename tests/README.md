@@ -23,6 +23,7 @@ if it is missing. Python 3.9+ is the supported floor; the suite was run on
 | `test_check_markdown_links.py` | `scripts/check-markdown-links.py` | broken file/anchor/reference links, code fences and comments ignored, known-issues suppression and stale warning, exit codes, slugs |
 | `test_doctor.py` | `scripts/doctor.py` | missing git, CRLF in Linux-executed files, read-only behaviour, no environment leakage (PATH-simulated tools) |
 | `test_validate_site.py` | `scripts/validate-site.py` | the real `site/` copy passes; deliberately broken pages, ids, fragments, sitemap and scenario-registry mutations fail |
+| `test_monitoring_values.py` | `MonitoringSystem/kube-prometheus-stack-values.yaml` | no misplaced keys beside `volumeClaimTemplate.spec` (Helm 4 rejects them) |
 | `test_manifests.py` | every YAML file in the working tree (excluding `.git`, `.claude`) | YAML parses; no privileged containers or host namespaces; resource limits; no `latest`/untagged images |
 
 ## Policy for `test_manifests.py`
