@@ -12,8 +12,9 @@
 #   * The legacy Dashboard v2.7.0 manifest is installed only when
 #     INSTALL_LEGACY_DASHBOARD=1 is set; it no longer creates admin-user.
 #
-# Static checks only: this script has not been run end to end since the
-# Headlamp change. See "Verification status" in MonitoringSystem/README.md.
+# This script has not been run end to end since the Headlamp change. Parts of
+# it were tested separately; see "Verification status" in
+# MonitoringSystem/README.md.
 set -euo pipefail
 
 MONITORING_DIR=/home/vagrant/codes/MonitoringSystem
@@ -51,11 +52,33 @@ if [ -e /home/vagrant/dashboard-token ]; then
   echo "        Revoke and remove it: kubectl delete -f $MONITORING_DIR/admin-user.yaml && rm /home/vagrant/dashboard-token" >&2
 fi
 
-# Install Helm (signing key and apt source as documented by Helm)
+# Install Helm from the apt repository listed in the Helm install guide
+# (https://helm.sh/docs/intro/install/, checked 2026-12-04). The older
+# baltocdn.com repository could no longer be fetched.
 echo "Installing Helm"
-curl -fsSL https://baltocdn.com/helm/signing.asc | gpg --batch --yes --dearmor | sudo tee /usr/share/keyrings/helm.gpg > /dev/null
-sudo apt-get install -y apt-transport-https
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/helm.gpg] https://baltocdn.com/helm/stable/debian/ all main" | sudo tee /etc/apt/sources.list.d/helm-stable-debian.list > /dev/null
+HELM_APT_KEY_ID="DDF78C3E6EBB2D2CC223C95C62BA89D07698DBC6"
+# Remove the old repository entry first, so that apt-get update cannot trip on it.
+sudo rm -f /etc/apt/sources.list.d/helm-stable-debian.list /usr/share/keyrings/helm.gpg
+sudo apt-get update
+sudo apt-get install -y curl gpg
+helm_key="$(mktemp)"
+curl -fsSL https://packages.buildkite.com/helm-linux/helm-debian/gpgkey -o "$helm_key"
+# Refuse a signing key with an unexpected fingerprint.
+helm_key_id="$(gpg --batch --import --import-options=show-only --with-colons "$helm_key" | awk -F: '$1 == "fpr" && !seen++ {print $10}')"
+if [ "$helm_key_id" != "$HELM_APT_KEY_ID" ]; then
+  echo "ERROR: unexpected Helm apt key fingerprint; not adding the repository" >&2
+  rm -f "$helm_key"
+  exit 1
+fi
+sudo install -D -m 0644 "$helm_key" /etc/apt/keyrings/helm.asc
+rm -f "$helm_key"
+sudo tee /etc/apt/sources.list.d/helm-stable-debian.sources > /dev/null <<'HELM_SOURCES'
+Types: deb
+URIs: https://packages.buildkite.com/helm-linux/helm-debian/any/
+Suites: any
+Components: main
+Signed-By: /etc/apt/keyrings/helm.asc
+HELM_SOURCES
 sudo apt-get update
 sudo apt-get install -y helm
 

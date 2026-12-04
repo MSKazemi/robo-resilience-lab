@@ -54,7 +54,7 @@ kubectl apply -f https://raw.githubusercontent.com/techiescamp/kubeadm-scripts/m
 
 [Headlamp](https://github.com/kubernetes-sigs/headlamp) (a Kubernetes SIG UI project) replaces the archived Kubernetes Dashboard as the lab's web UI ([issue #4](https://github.com/MSKazemi/robo-resilience-lab/issues/4)).
 
-> **Not deployed yet.** The Headlamp manifests have only been checked statically (`kubeconform` strict against the Kubernetes 1.29 schemas, see [Verification status](#verification-status)). Nobody has started them on the Vagrant cluster or on kind, opened the UI, or logged in. Treat the steps below as the intended procedure until a run is recorded.
+> **Tested on kind only.** On 2026-12-04 the manifests were applied to a temporary single-node kind cluster running Kubernetes 1.29.14: Headlamp started, the [smoke checks](#smoke-check-after-deployment) gave the expected answers and a read-only login worked. They have **not** been run on the Vagrant cluster, and the SSH tunnel step below has not been tried.
 
 What is installed, from [`headlamp/headlamp.yaml`](./headlamp/headlamp.yaml) and [`headlamp/viewer-rbac.yaml`](./headlamp/viewer-rbac.yaml):
 
@@ -66,7 +66,7 @@ What is installed, from [`headlamp/headlamp.yaml`](./headlamp/headlamp.yaml) and
 | Pod identity | ServiceAccount `headlamp` with **no** RoleBinding or ClusterRoleBinding | The upstream chart binds `cluster-admin` by default; this lab does not |
 | Login identity | ServiceAccount `headlamp-viewer`, bound to the built-in `view` ClusterRole plus a small read-only ClusterRole for nodes, PersistentVolumes and StorageClasses | Read-only. `view` cannot read Secrets, Roles or RoleBindings, and cannot change anything |
 | Tokens | **No** token Secret. Tokens come from `kubectl create token --duration` | Short-lived, never written to disk by the lab |
-| Pod hardening | Namespace enforces the `restricted` Pod Security Standard; non-root user 100:101, read-only root filesystem, all capabilities dropped, `RuntimeDefault` seccomp, CPU/memory limits | Least privilege for the pod itself |
+| Pod hardening | Namespace enforces the `restricted` Pod Security Standard; non-root user 100:101, read-only root filesystem with small `emptyDir` volumes for `/tmp` and `/home/headlamp/.config`, all capabilities dropped, `RuntimeDefault` seccomp, CPU/memory limits | Least privilege for the pod itself |
 | Session | `-session-ttl=3600` (1 hour; the chart default is 24 hours) | Matches the short token lifetime |
 
 Headlamp runs in in-cluster mode: the UI asks each user for a token and sends the API requests with it, so the token decides what a user can see. The pod still mounts its own (unprivileged) service-account token, because in-cluster mode reads the API server address and CA bundle from that mount.
@@ -129,7 +129,7 @@ rm /home/vagrant/dashboard-token
 
 #### Smoke check after deployment
 
-These are the checks to run and record once the manifests are deployed. **None of them has been run yet.**
+Run these after deploying. They were run on kind with Kubernetes 1.29.14 on 2026-12-04 (results under [Verification status](#verification-status)), not on the Vagrant cluster.
 
 ```shell
 kubectl -n headlamp get deployment,pods,service
@@ -177,16 +177,9 @@ kubectl -n headlamp create token headlamp-viewer --duration=30m
 
 #### Helm Installation
 
-Helm, the package manager for Kubernetes, is installed using a script that downloads and configures the necessary repositories and packages. This tool is crucial for managing Kubernetes applications, including Prometheus and Grafana.
+Helm, the package manager for Kubernetes, is needed to install Prometheus and Grafana. `monitoring.sh` installs it from the apt repository listed in the [Helm install guide](https://helm.sh/docs/intro/install/), after checking the fingerprint of the repository's signing key. The older `baltocdn.com` repository could no longer be fetched on 2026-12-04.
 
-```shell
-vagrant ssh controlplane
-curl https://baltocdn.com/helm/signing.asc | gpg --dearmor | sudo tee /usr/share/keyrings/helm.gpg > /dev/null
-sudo apt-get install apt-transport-https --yes
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/helm.gpg] https://baltocdn.com/helm/stable/debian/ all main" | sudo tee /etc/apt/sources.list.d/helm-stable-debian.list
-sudo apt-get update
-sudo apt-get install helm
-```
+To install it by hand, follow the apt instructions in that guide inside the `controlplane` VM, or run the "Install Helm" section of [`monitoring.sh`](./monitoring.sh).
 
 #### Prometheus and Grafana Setup
 
@@ -274,7 +267,15 @@ The Grafana screenshots below show node metrics, per-pod network traffic, and Ku
 
 ## Verification status
 
-**Headlamp manifests (this change, issue #4):** static checks only. `headlamp/headlamp.yaml` and `headlamp/viewer-rbac.yaml` pass `python3 scripts/validate-k8s-manifests.py` (kubeconform v0.8.0, strict, Kubernetes 1.29 schemas) and `tests/test_manifests.py` (pinned image, resource limits, no privileged or host-namespace settings). `monitoring.sh` passes `bash -n`. They have **not** been deployed to any cluster, the UI has not been opened, no login was tried and none of the [smoke checks](#smoke-check-after-deployment) has been run. The Headlamp version and image digest were read from the GitHub releases of `kubernetes-sigs/headlamp` and the `ghcr.io` registry on 2026-11-20.
+**Headlamp manifests (issue #4), run on 2026-12-04** with kind v0.33.0 and the `kindest/node:v1.29.14` image, one node:
+
+- Both files applied and the Deployment became ready with no restarts. The running image matched the pinned digest. The Service is `ClusterIP`; through a port-forward, `GET /` returned 200.
+- 22 `kubectl auth can-i` checks gave the expected answer: the viewer can list pods, deployments, nodes, PersistentVolumes and StorageClasses, and cannot read Secrets or Roles, change or delete anything checked, exec, port-forward, create tokens or impersonate. The pod's own ServiceAccount has no rights. The namespace holds no Secrets, and the `restricted` policy rejected a plain pod.
+- Through Headlamp's API proxy: without a token, 403. With a 30-minute viewer token, pods and nodes 200, Secrets and a dry-run delete 403. After deleting the viewer ServiceAccount, the same token got 401.
+- Browser login with a viewer token worked: pods were listed and the Secrets page showed "No permissions". The login cookie was `HttpOnly`, `SameSite=Strict`, with a one-hour lifetime.
+- The first run logged two errors because Headlamp could not create its plugin directories on the read-only filesystem. The `/home/headlamp/.config` volume was added and the errors did not recur. On a fresh cluster with the final files, startup (no error or warning lines), the proxy requests, browser login and token revocation gave the same results; the full set of 22 permission checks was not repeated (the RBAC rules did not change).
+
+Not run: the Vagrant cluster, the SSH tunnel, `monitoring.sh` as a whole, and Kubernetes versions other than 1.29.14. The Headlamp version and image digest were read from the GitHub releases of `kubernetes-sigs/headlamp` and the `ghcr.io` registry on 2026-11-20.
 
 **kube-prometheus-stack chart (earlier run).** What was actually run (Helm v4.3.1, kubeconform v0.8.0, kind v0.33.0 with Kubernetes 1.37 node image, chart `prometheus-community/kube-prometheus-stack` **92.16.1**, app v0.94.2):
 
@@ -285,7 +286,7 @@ The Grafana screenshots below show node metrics, per-pod network traffic, and Ku
 - Fixed during testing: the pinned admission certgen image (an ingress-nginx image from 2022) rejects the `--secret-type` flag that chart 92.x passes, so the install hung at the admission hook. The chart's own image (`jkroepke/kube-webhook-certgen:1.11.0`) is now pinned in the values file.
 - Not verified on the lab's Kubernetes 1.29 cluster. The chart declares `kubeVersion >=1.25.0-0`.
 
-`monitoring.sh` now pins the chart to `--version 92.16.1`, the version checked above (override with `KPS_CHART_VERSION=<version>`). The newest release on 2026-11-20 is 93.4.1, a new major version; it is not pinned because the values file has not been re-checked against it. The pinned `monitoring.sh` itself has not been re-run.
+`monitoring.sh` now pins the chart to `--version 92.16.1`, the version checked above (override with `KPS_CHART_VERSION=<version>`). The newest release on 2026-11-20 is 93.4.1, a new major version; it is not pinned because the values file has not been re-checked against it. `monitoring.sh` as a whole has not been re-run. On 2026-12-04 its Helm install steps were run twice in a fresh `ubuntu:22.04` container (Helm v4.3.0 installed; an unexpected key fingerprint was rejected), followed by its chart repository steps and a `helm template` of chart 92.16.1 for Kubernetes 1.29.0. Nothing was installed into a cluster with that Helm.
 
 ## Access URLs and Credentials
 

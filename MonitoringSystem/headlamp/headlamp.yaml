@@ -1,6 +1,7 @@
 # Headlamp web UI for the lab, as plain manifests (replaces the archived
-# Kubernetes Dashboard, issue #4). NOT DEPLOYED BY THE AUTHOR: these files were
-# checked statically only (kubeconform strict, Kubernetes 1.29 schemas).
+# Kubernetes Dashboard, issue #4). Tested on a temporary kind cluster
+# (Kubernetes 1.29.14) on 2026-12-04; not run on the Vagrant cluster.
+# See "Verification status" in MonitoringSystem/README.md.
 #
 # Pins (looked up 2026-11-20):
 #   Headlamp v0.46.0, the latest stable release of kubernetes-sigs/headlamp
@@ -129,8 +130,14 @@ spec:
             # The chart adds the same writable /tmp when readOnlyRootFilesystem is on.
             - name: headlamp-tmp
               mountPath: /tmp
+            # Headlamp creates its plugin directories here at startup.
+            - name: headlamp-config
+              mountPath: /home/headlamp/.config
       volumes:
         - name: headlamp-tmp
+          emptyDir:
+            sizeLimit: 64Mi
+        - name: headlamp-config
           emptyDir:
             sizeLimit: 64Mi
 ---

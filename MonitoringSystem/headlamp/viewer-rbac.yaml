@@ -1,5 +1,5 @@
-# Read-only login identity for Headlamp (issue #4). NOT DEPLOYED BY THE AUTHOR:
-# checked statically only (kubeconform strict, Kubernetes 1.29 schemas).
+# Read-only login identity for Headlamp (issue #4). Tested on a temporary kind
+# cluster (Kubernetes 1.29.14) on 2026-12-04; not run on the Vagrant cluster.
 #
 # Binds the built-in "view" ClusterRole. Per the Kubernetes RBAC documentation
 # (user-facing roles), "view" allows read-only access to most objects in all
