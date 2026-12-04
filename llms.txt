@@ -21,7 +21,7 @@ The **Vagrant cluster and root-level Kubernetes manifest examples** are historic
 - Kubernetes 1.29 with kubeadm/kubelet/kubectl.
 - Weave Net 2.8.1 CNI (archived upstream).
 - Ubuntu 22.04 Vagrant/VirtualBox VMs; combined defaults ~30 GB VM memory and 18 virtual CPUs.
-- Prometheus/Grafana, old Kubernetes Dashboard, Metrics Server, HPA/VPA manifests and `stress-ng` experiments.
+- Prometheus/Grafana, Headlamp (replacing the archived Kubernetes Dashboard), Metrics Server, HPA/VPA manifests and `stress-ng` experiments.
 - Python/Jupyter and historical JSON metrics examples.
 
 **Accuracy note:** Applying `ROS2/ros_dep_1.yaml` starts a `stress-ng` workload, not ROS 2 talker/listener applications. The ROS 2 tutorial involves interactive talker/listener commands and has known errors under correction. Cross-node DDS communication and modern software compatibility were not freshly validated during this SEO review. A successful Docker build is not proof of working ROS 2 communication.

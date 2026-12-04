@@ -62,7 +62,7 @@ The [Vagrantfile](./Vagrantfile) defines one Kubernetes control-plane VM and two
 - **Three-node local Kubernetes cluster:** `vagrant up` defines three Ubuntu 22.04 VMs (one control plane plus two workers) with `kubeadm`.
 - **ROS 2 images and experiments:** `ROS2/Dockerfile` now builds a digest-pinned **Jazzy/Ubuntu 24.04 container** with `demo_nodes_cpp` and `stress-ng`, with an automated **same-container** ROS message smoke test. An opt-in [ros2_pulse telemetry pilot](./ROS2/jazzy/README.md#optional-ros2_pulse-telemetry-pilot-issue-52) adds per-process topic publish/callback rates, a same-container CI check and a two-pod Kubernetes example with one contributor-reported kind run (the listener receives nothing without a discovery server). The original Kubernetes manifests remain **legacy Foxy stress workloads** and do **not** automatically start a talker/listener.
 - **DDS discovery study:** Weave Net networking configuration and a [guide to ROS 2 discovery across Kubernetes pods](./docs/ROS2-KUBERNETES-DDS-GUIDE.md). Cross-node communication must be verified for each environment.
-- **Monitoring configuration:** Prometheus, Grafana, Kubernetes Dashboard, and Metrics Server scripts and persistent-storage examples from the original experiment.
+- **Monitoring configuration:** Prometheus, Grafana, Headlamp (replacing the archived Kubernetes Dashboard), and Metrics Server scripts and persistent-storage examples from the original experiment.
 - **Autoscaling and resource study:** HPA/VPA manifests and CPU/memory stress workloads (not a validated real-time robotics benchmark).
 - **Historical datasets:** Prometheus sample metrics, Python analysis scripts, Jupyter notebooks, and plots.
 - **Infrastructure as code:** Vagrant provisioning and shell scripts with historical version references. Some downloads are mutable/unpinned, so a fresh installation is **not guaranteed** to be reproducible.
@@ -146,7 +146,7 @@ kubectl -n ros scale deployment ros --replicas=3
 
 To run a **manual ROS 2 talker/listener** demonstration, use the separate [ROS2/README.md](./ROS2/README.md) guide. Its filename/namespace examples were corrected under [issue #24](https://github.com/MSKazemi/robo-resilience-lab/issues/24) by static review; the manual steps themselves were not re-run. Scaling the stress workload alone does not demonstrate DDS message delivery.
 
-> **Do not share provisioning logs or kubeconfig files.** The original monitoring scripts may include privileged Kubernetes Dashboard tokens in terminal output. Credential/RBAC hardening is tracked in [issue #6](https://github.com/MSKazemi/robo-resilience-lab/issues/6).
+> **Do not share provisioning logs or kubeconfig files.** Earlier versions of the monitoring script saved or printed a privileged Kubernetes Dashboard token; the current script does neither, and the [monitoring guide](./MonitoringSystem/README.md#revoke-the-old-cluster-admin-token) explains how to revoke an old one. Credential/RBAC hardening is tracked in [issue #6](https://github.com/MSKazemi/robo-resilience-lab/issues/6).
 
 ### Check status, stop, and remove the VMs
 
@@ -183,8 +183,8 @@ Historical Weave Net setup and ROS 2 discovery guidance: [Network configuration]
 Configuration files and scripts for setting up Prometheus, Grafana, and Kubernetes monitoring tools. [More Details](./MonitoringSystem/README.md)
 
 - [Metrics Server](./MonitoringSystem/README.md)
-- [Kubernetes Dashboard](./MonitoringSystem/README.md)
-- [Dashboard Access and Security](./MonitoringSystem/README.md)
+- [Headlamp web UI](./MonitoringSystem/README.md#headlamp-web-ui)
+- [Kubernetes Dashboard (legacy)](./MonitoringSystem/README.md#kubernetes-dashboard-legacy-deprecated)
 - [Prometheus and Grafana](./MonitoringSystem/README.md)
 - [Helm](./MonitoringSystem/README.md)
 - [Persistent Volume Configuration](./MonitoringSystem/README.md)
@@ -228,7 +228,7 @@ Python and Jupyter Notebook setups for analyzing data collected from the environ
 | Helm                 | v3.14.2     |
 | Visual Studio Code   | v1.89.0     |
 
-These pins are deliberately left as recorded. They have **not** been bumped or re-tested. As checked on 2026-10-31: Kubernetes 1.29 is past end of life (1.37.2 is the latest stable release), and the Weave Net and Kubernetes Dashboard repositories are archived with no newer release. Upgrading them means replacing the CNI and dashboard, not just changing a version number; see [modernization issue #7](https://github.com/MSKazemi/robo-resilience-lab/issues/7). The CI actions and the Jazzy container image are kept current and are checked separately.
+These pins are deliberately left as recorded. They have **not** been bumped or re-tested. As checked on 2026-10-31: Kubernetes 1.29 is past end of life (1.37.2 is the latest stable release), and the Weave Net and Kubernetes Dashboard repositories are archived with no newer release. Upgrading them means replacing the CNI and dashboard (the dashboard has since been replaced by Headlamp), not just changing a version number; see [modernization issue #7](https://github.com/MSKazemi/robo-resilience-lab/issues/7). The CI actions and the Jazzy container image are kept current and are checked separately.
 
 ### Offline research modules (simulation and synthetic data)
 
