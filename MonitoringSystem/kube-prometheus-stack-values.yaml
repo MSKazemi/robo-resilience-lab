@@ -3701,7 +3701,6 @@ prometheus:
           resources:
             requests:
               storage: 10Gi
-        selector: {}
 
     ## Using tmpfs volume
     ##
@@ -4430,7 +4429,6 @@ thanosRuler:
           resources:
             requests:
               storage: 10Gi
-        selector: {}
 
     ## AlertmanagerConfig define configuration for connecting to alertmanager.
     ## Only available with Thanos v0.10.0 and higher. Maps to the alertmanagers.config Thanos Ruler arg.
