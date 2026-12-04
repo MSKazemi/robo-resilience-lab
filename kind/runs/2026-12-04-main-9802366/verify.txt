@@ -1,0 +1,13 @@
+== 1/4 cluster reachable and Deployments rolled out (context kind-ros2k8s-demo, timeout 120s)
+== 2/4 pods Ready
+== 3/4 placement
+POD                NODE                         NAME
+talker             ros2k8s-demo-worker          talker-79db666498-z7s84
+listener           ros2k8s-demo-worker2         listener-6789f67db8-6b4lr
+discovery-server   ros2k8s-demo-worker          discovery-server-79d9cd87bb-546zz
+== 4/4 message delivery across nodes (ros2k8s-demo-worker -> ros2k8s-demo-worker2)
+listener heard 'Hello World: 6' .. 'Hello World: 10' (counter advanced by 4)
+  listener log: [INFO] [1796347566.990553294] [listener]: I heard: [Hello World: 9]
+  listener log: [INFO] [1796347567.990529359] [listener]: I heard: [Hello World: 10]
+  listener log: [INFO] [1796347568.990851066] [listener]: I heard: [Hello World: 11]
+PASS: ROS 2 messages crossed from ros2k8s-demo-worker to ros2k8s-demo-worker2

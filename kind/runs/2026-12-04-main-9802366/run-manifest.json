@@ -1,0 +1,212 @@
+{
+  "schema_version": "run-manifest/v1",
+  "data_kind": "measured",
+  "experiment_id": "kind-cross-worker-baseline",
+  "arm": "kindnetd-fastdds-discovery-server",
+  "description": "One make demo and make verify run of the kind talker/listener demo on main 9802366, one host; see README.md in this folder",
+  "run": {
+    "independent_run_id": "kind-main-9802366-r01",
+    "group_id": "kind-main-2026-12-04",
+    "run_index": 1,
+    "fresh_deployment": true,
+    "seed": 0,
+    "started_utc": "2026-12-04T01:23:43Z",
+    "ended_utc": "2026-12-04T01:27:33Z",
+    "warmup": {
+      "value": 0,
+      "unit": "s"
+    },
+    "timeout": {
+      "value": 120,
+      "unit": "s"
+    }
+  },
+  "source": {
+    "git_sha": "9802366bec708a37bbb7bfd3191dc89796dcb137",
+    "git_dirty": false
+  },
+  "images": [
+    {
+      "name": "ros2k8s-demo-ros-local",
+      "oci_digest": "sha256:ce5702764d8a821de7bade3d0d3fb78e5ee4f6f5741bd33945505a00d8f64441"
+    },
+    {
+      "name": "ros-jazzy-ros-base-noble",
+      "oci_digest": "sha256:8eed0a4669bbf43ee331878a4c39bd8ebddea8e3312a58b4fae8edb14526b617"
+    },
+    {
+      "name": "kindest-node-v1.37.0",
+      "oci_digest": "sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5"
+    }
+  ],
+  "software": {
+    "ros_distro": "jazzy",
+    "rmw_implementation": "rmw_fastrtps_cpp",
+    "rmw_version": "8.4.4-1noble.20260911.100940",
+    "cni": {
+      "name": "kindnetd",
+      "version": "v20260820-69b56db7"
+    },
+    "kubernetes_version": "1.37.0",
+    "container_runtime": {
+      "name": "containerd",
+      "version": "2.3.4"
+    }
+  },
+  "simulator": {
+    "used": false
+  },
+  "hardware": {
+    "cpu": {
+      "model": "AMD Ryzen 5 PRO 4650U with Radeon Graphics",
+      "logical_cores": 12,
+      "architecture": "x86_64"
+    },
+    "memory": {
+      "value": 30.57,
+      "unit": "GiB"
+    },
+    "gpu": {
+      "present": true,
+      "model": "AMD Renoir integrated Radeon (not used by this run)",
+      "count": 1,
+      "driver_version": "7.0.0-44-generic"
+    },
+    "os": "Ubuntu 24.04.5 LTS host; kind node containers Debian GNU/Linux 13",
+    "kernel_version": "7.0.0-44-generic"
+  },
+  "placement": [
+    {
+      "component": "talker",
+      "node": "ros2k8s-demo-worker",
+      "tier": "local"
+    },
+    {
+      "component": "listener",
+      "node": "ros2k8s-demo-worker2",
+      "tier": "local"
+    },
+    {
+      "component": "discovery-server",
+      "node": "ros2k8s-demo-worker",
+      "tier": "local"
+    }
+  ],
+  "network": {
+    "profile": "kind-kindnetd-default",
+    "shaped": false
+  },
+  "qos": [
+    {
+      "topic": "/chatter",
+      "reliability": "reliable",
+      "durability": "volatile",
+      "history": "keep_last",
+      "depth": 10
+    }
+  ],
+  "model": {
+    "used": false
+  },
+  "dataset": {
+    "used": false
+  },
+  "code_license": "Apache-2.0",
+  "clocks": {
+    "clock_basis": "wall",
+    "clock_domain": "single_clock",
+    "simulation_time": false
+  },
+  "timing": {
+    "control_rate": {
+      "value": 1,
+      "unit": "Hz"
+    },
+    "action_age_deadline": {
+      "value": 120,
+      "unit": "s"
+    }
+  },
+  "action_space": {
+    "name": "chatter-counter-not-an-action",
+    "dimension": 1,
+    "names": [
+      "hello_world_counter"
+    ],
+    "units": [
+      "count"
+    ],
+    "actuation": "none"
+  },
+  "fault_injection": {
+    "applied": false
+  },
+  "measurement_source": {
+    "kind": "application_log",
+    "tool": "scripts-verify-ros2.sh",
+    "tool_version": "9802366"
+  },
+  "outcome": {
+    "status": "completed",
+    "censored": false,
+    "censor_reason": null,
+    "observed_duration": {
+      "value": 8,
+      "unit": "s"
+    },
+    "failure_count": 0,
+    "task_success": {
+      "applicable": true,
+      "value": true
+    }
+  },
+  "data_hashes": [
+    {
+      "path": "kind/ros2k8s-demo.yaml",
+      "role": "config",
+      "sha256": "a5896ce7346004d7f0dbe6a827081ef11ce99d0f36adef7fbe15425636d02373"
+    },
+    {
+      "path": "ROS2/jazzy/talker-listener.yaml",
+      "role": "config",
+      "sha256": "aec28c74b93f60843f508c9fd87eceefb138835d59baae9e5526a2873c192805"
+    },
+    {
+      "path": "ROS2/Dockerfile",
+      "role": "input",
+      "sha256": "08d5fc66e9a7d4492bff64b994adc37db502b6c7b496fdaa33b052d611fa82ab"
+    },
+    {
+      "path": "scripts/verify-ros2.sh",
+      "role": "input",
+      "sha256": "d022fe060c90198f885a41ea2ee22216c3a79804036f7facda8f295ba2501b60"
+    },
+    {
+      "path": "kind/runs/2026-12-04-main-9802366/demo.txt",
+      "role": "output",
+      "sha256": "448476ebea1be388096b18d41a43b3791314b74691e62fa1be8618e89b661091"
+    },
+    {
+      "path": "kind/runs/2026-12-04-main-9802366/verify.txt",
+      "role": "output",
+      "sha256": "3dd7a882b2cda7572060331cf782d7cd25363c7ad70722d0e147aef27cc38a98"
+    },
+    {
+      "path": "kind/runs/2026-12-04-main-9802366/verify-negative.txt",
+      "role": "output",
+      "sha256": "55340235b9ff6466bedb395b5678a9e55648d5fa38daf7d70bf7d80a0e5d9fe9"
+    }
+  ],
+  "x_notes": {
+    "run_window": "started_utc/ended_utc span the start of make demo to the start of make clean; observed_duration is the make verify wall time only",
+    "timeout": "VERIFY_TIMEOUT default, applied per waiting stage of scripts/verify-ros2.sh, not a total budget",
+    "warmup": "no warmup configured; make verify ran right after the rollouts finished",
+    "image_digest": "local docker image ID of a locally built image, never pushed; not a registry digest; the preceding no-cache build had a different ID",
+    "image_build": "no build args; docker build --no-cache right before make demo, whose build step reused those layers",
+    "contract_gaps": "timing.action_age_deadline and action_space are required by v1 but do not apply to a chatter demo; filled with the verify stage timeout and the message counter",
+    "qos": "not observed in this run; values carried over from the 2026-11-20 record",
+    "control_rate": "talker publish period, from 1 s spacing of listener log timestamps",
+    "gpu_driver": "in-kernel amdgpu driver, reported as the kernel version",
+    "negative_test": "make verify-negative exit 0 on the same cluster; see verify-negative.txt"
+  }
+}
