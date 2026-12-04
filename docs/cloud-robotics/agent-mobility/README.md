@@ -30,21 +30,21 @@ Code, fixtures and tests live in [`examples/cloud-robotics/agent-mobility/`](../
 
 The unit that moves is **a small, validated, integrity-checked description of mission progress plus the ownership generation under which it may continue**. The sink, not the executor, decides whether an effect is accepted.
 
-## Relationship to the E08 toy and the seven-phase study
+## Relationship to the seven-phase study
 
-A draft pull request ([#109, "E08 offline embodied-agent mobility experiment and 7-phase protocol"](https://github.com/MSKazemi/robo-resilience-lab/pull/109)) proposes a research charter (`docs/scenario-lab/agent-mobility.md`) and a five-waypoint toy (`experiments/e08-task-handoff/`). That PR is **not assumed merged**; this folder uses only non-overlapping file names and the same vocabulary, and refers to it rather than redefining it.
+The [seven-phase research plan](../../scenario-lab/agent-mobility.md) sets the hypotheses, phase gates and comparison arms. This folder specifies the state contract and uses the same vocabulary.
 
-| E08 term (PR #109) | Term and field here | Difference |
+| Study term | Term and field here | Note |
 | --- | --- | --- |
 | Logical task / task ID | `mission.task_id` | Same meaning |
-| Execution / `execution_id` | *executor* / `ownership.state_owner`, `handoff.from_executor`, `handoff.to_executor` | Same role, different spelling; see reconciliation note in the example README |
-| Checkpoint (`cursor`, `completed`, `sha256`) | `progress` + `integrity` | Adds `committed_effect_ids` so the bundle can be checked against the authoritative ledger |
+| Execution | *executor* / `ownership.state_owner`, `handoff.from_executor`, `handoff.to_executor` | Same role |
+| Checkpoint | `progress` + `integrity` | Includes `committed_effect_ids` so the bundle can be checked against the authoritative ledger |
 | Epoch / fencing | `ownership.epoch` doubling as fencing token | Rollback is a new higher epoch rather than a decrement |
 | Effect ID | `effect_id` | Same; the sink also enforces per-epoch `effect_seq` |
-| Embodiment | `requirements` (class, frame, map, units, capabilities, sensors, action) | E08 checks frame, map and capabilities only |
+| Embodiment | `requirements` (class, frame, map, units, capabilities, sensors, action) | A mismatch refuses the handoff |
 | Freshness (observation expiry) | `handoff.issued_tick` / `expires_tick` for the *bundle* | Observation freshness is not part of this contract; it belongs to the observation/action contract ([`mock-policy`](../../../examples/cloud-robotics/mock-policy/README.md), issue #55) |
 
-Both artifacts share the same limits: one process, logical ticks, plain SHA-256 digest (not a signature), no independent trust boundary, no durable coordinator.
+Limits: one process, logical ticks, plain SHA-256 digest (not a signature), no independent trust boundary, no durable coordinator.
 
 ## Status
 

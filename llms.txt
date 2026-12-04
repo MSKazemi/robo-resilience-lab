@@ -1,6 +1,6 @@
 # ROS 2 on Kubernetes — Multi-Node Robotics Lab (Vagrant and VirtualBox)
 
-> Vagrant-Kubernetes-ROS2-Deployment is an open-source educational ROS 2 on Kubernetes laboratory. It uses Vagrant and VirtualBox to define three local Kubernetes virtual machines, with historical ROS 2 DDS communication examples, monitoring configurations, autoscaling stress tests, and sample Prometheus/Jupyter analysis data.
+> robo-resilience-lab (formerly Vagrant-Kubernetes-ROS2-Deployment) is an open-source educational ROS 2 on Kubernetes laboratory. It uses Vagrant and VirtualBox to define three local Kubernetes virtual machines, with historical ROS 2 DDS communication examples, monitoring configurations, autoscaling stress tests, and sample Prometheus/Jupyter analysis data.
 
 ## What this repository is
 
@@ -9,7 +9,7 @@
 - **Problem addressed:** bring Kubernetes provisioning, ROS 2 container examples, network settings, historical monitoring configurations, and metric-analysis samples into one inspectable source repository.
 - **Use it for:** studying a three-node kubeadm cluster, ROS 2 middleware concepts, resource load experiments, Prometheus/Grafana examples and Jupyter notebooks.
 - **Difference from simple kubeadm tutorials:** it combines Vagrant cluster scripts with ROS 2 example images/manifests, CNI networking context, monitoring resources and historical measurement data.
-- **Do not use it for:** production or safety-critical robotics, current-version guarantees, an automatically verified cross-worker DDS demonstration, or low-resource laptop claims.
+- **Do not use it for:** production or safety-critical robotics, current-version guarantees, cross-worker DDS evidence beyond the single-host kind profile described below, or low-resource laptop claims.
 
 ## Compatibility and verification warnings
 
@@ -17,7 +17,7 @@ The **Vagrant cluster and root-level Kubernetes manifest examples** are historic
 
 - Support state `legacy`: Vagrant VMs and Kubernetes manifests use ROS 2 Foxy (end of life June 2023); the manifests pull a Foxy-based stress-ng image (`kazemi/ros-foxy-with-stress-ng`) and the original `osrf/ros:foxy-desktop` recipe is preserved under `ROS2/legacy/foxy/Dockerfile`. None of it was executed in the 2026-10-27 review.
 - Support state `container tested`: ROS 2 Jazzy on Ubuntu 24.04 (`ROS2/Dockerfile`, official ROS base pinned to an OCI digest; ROS C++ demos and stress-ng). The CI workflow `.github/workflows/ros2-image-ci.yml` runs `scripts/test-ros2-image.sh` inside a single container only; it does not validate Kubernetes or DDS across nodes.
-- Support state `cross-worker verified`: not achieved (tracked in issue #14). Details: docs/ROS2-KUBERNETES-DDS-GUIDE.md#support-states-and-evidence.
+- Support state `cross-worker verified`: **only the lightweight kind profile** (`make demo`, `make verify`; Fast DDS Discovery Server on kindnetd, one host). Recorded runs: commit `862b026` (2026-10-27, docs/KIND-DEMO.md) and `main` at `e45de7a` (2026-11-20, kind/runs/2026-11-20-main-e45de7a/; the image was built by hand with two newer package pins). Not the Vagrant profile, other CNIs or multi-machine clusters. Definitions: docs/ROS2-KUBERNETES-DDS-GUIDE.md#support-states-and-evidence.
 - Kubernetes 1.29 with kubeadm/kubelet/kubectl.
 - Weave Net 2.8.1 CNI (archived upstream).
 - Ubuntu 22.04 Vagrant/VirtualBox VMs; combined defaults ~30 GB VM memory and 18 virtual CPUs.
@@ -26,7 +26,7 @@ The **Vagrant cluster and root-level Kubernetes manifest examples** are historic
 
 **Accuracy note:** Applying `ROS2/ros_dep_1.yaml` starts a `stress-ng` workload, not ROS 2 talker/listener applications. The ROS 2 tutorial involves interactive talker/listener commands and has known errors under correction. Cross-node DDS communication and modern software compatibility were not freshly validated during this SEO review. A successful Docker build is not proof of working ROS 2 communication.
 
-ROS 2 DDS discovery behavior depends on RMW configuration, network transport and mode; multicast is **not universally required**. Fast DDS Discovery Server is an explicit-discovery alternative, but it is **not** a verified deployment mode in this checkout.
+ROS 2 DDS discovery behavior depends on RMW configuration, network transport and mode; multicast is **not universally required**. Fast DDS Discovery Server is an explicit-discovery alternative; it is verified here only in the kind profile above.
 
 ## Documentation and use cases
 
@@ -60,6 +60,17 @@ ROS 2 DDS discovery behavior depends on RMW configuration, network transport and
 
 **No verified Jev integration, cloud/edge model benchmark, real robot control, live simulator or cross-worker DDS is established by these web pages.** Animated step flows use synthetic, preauthored text and do not contact a model provider.
 
+## Hugging Face / LeRobot research proposals (not implemented)
+
+- [S5 LeRobot Dataset Integrity](https://github.com/MSKazemi/robo-resilience-lab/blob/main/site/scenarios/hf-lerobot-dataset.html): synthetic metadata, data rights, versioned Dataset v3 contract.
+- [S6 Jev vs HF Classifier](https://github.com/MSKazemi/robo-resilience-lab/blob/main/site/scenarios/hf-jev-classifier.html): rules versus pinned open classifier versus optional hosted Jev.
+- [S7 SmolVLA and LIBERO](https://github.com/MSKazemi/robo-resilience-lab/blob/main/site/scenarios/hf-smolvla-libero.html): verified model-policy/simulator compatibility before task evaluation.
+- [S8 LeRobot Remote Policy](https://github.com/MSKazemi/robo-resilience-lab/blob/main/site/scenarios/hf-robotics-remote-inference.html): Zenoh-based policy service, deterministic stale-action rejection and K8s network study.
+- [Research guide, capabilities and Claude prompts](https://github.com/MSKazemi/robo-resilience-lab/blob/main/docs/huggingface-robotops/README.md).
+- [HF epic #92](https://github.com/MSKazemi/robo-resilience-lab/issues/92): open contributions and related issues.
+
+**No trained model, licensed LeRobotDataset v3 conversion, remote policy server or measured result is established by these pages.** The [published Hugging Face Space](https://huggingface.co/spaces/mskazemi/robotops-research-explorer) is a static page with synthetic examples.
+
 ## Repository identity
 
 - **Canonical repository:** https://github.com/MSKazemi/robo-resilience-lab
@@ -67,7 +78,7 @@ ROS 2 DDS discovery behavior depends on RMW configuration, network transport and
 - **Author:** Mohsen Seyedkazemi Ardebili.
 - **License:** Apache-2.0 — see `LICENSE`.
 - **Citation:** `CITATION.cff`.
-- **Latest verified status:** this document describes repository files inspected on 11 October 2026; version and support-state statements were re-checked against the files on 27 October 2026 (commit 7b9cb44). No Vagrant cluster or full VM integration test was executed.
+- **Latest verified status:** this document describes repository files inspected on 11 October 2026; version and support-state statements were re-checked against the files on 27 October 2026 (commit 7b9cb44). No Vagrant cluster or full VM integration test was executed. The kind, sequence-probe and offline-module statements were updated on 29 November 2026 from the records linked above.
 
 This `llms.txt` is an informational navigation aid, not a claim of special indexing or AI-search ranking treatment.
 
@@ -83,9 +94,16 @@ This `llms.txt` is an informational navigation aid, not a claim of special index
 ## Offline research modules (simulation and synthetic data; not measurements)
 
 - [Experiment status registry](docs/EXPERIMENT-STATUS.md): what each module does, how to re-run it, and what it does not show.
-- [ROS 2 sequence probe](examples/ros2-sequence-probe/README.md): counts gaps, duplicates and reordering; the rclpy adapters are documented but not run.
+- [ROS 2 sequence probe](examples/ros2-sequence-probe/README.md): counts gaps, duplicates and reordering; the rclpy adapters were run once in one Jazzy container, not across containers or workers.
 - [DDS resilience harness](experiments/e02-dds-resilience/README.md): scenario matrix and trace analysis on synthetic traces; no live results.
 - [Edge/cloud placement simulation](experiments/edge-cloud-placement/README.md): SIMULATION of local, remote and deadline-aware placement; not measured.
 - [Model-serving fairness simulation](experiments/model-serving-fairness/README.md): SIMULATION of FIFO, EDF and fair scheduling with a model cache; no GPU.
 - [LeRobot data-quality contract](examples/lerobot-data-quality/README.md): metadata validator for synthetic episodes; no LeRobot conversion.
 - [Agent mobility contract](docs/cloud-robotics/agent-mobility/README.md): mission-state handoff simulation; no robots.
+- [Run manifest contract](examples/run-manifest/README.md): provenance contract, validator and synthetic summaries; no real data.
+- [Action gate](examples/cloud-robotics/action-gate/README.md): fail-closed SIMULATED action gate and fault suite; no hardware.
+- [Fault triage casebook](examples/ros2-fault-triage-casebook/README.md): synthetic DDS/QoS cases with a rule baseline; a regression check, not accuracy.
+- [Skill proposal review](examples/cloud-robotics/skill-proposal-review/README.md): typed simulated skills and a fail-closed reviewer; no model.
+- [Hugging Face revision pins](examples/hf-revision-pins/README.md): immutable-revision pin format and offline cache check on synthetic pins; nothing downloaded.
+- [Offline modules tutorial](docs/tutorials/OFFLINE-RESEARCH-MODULES.md): step-by-step walkthrough of six modules.
+- [Pod recovery measurement](DataAnalysis/README.md): measurement definitions and dry-run scripts; no live run.

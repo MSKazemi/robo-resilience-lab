@@ -2,7 +2,7 @@
 
 **Purpose:** one page that says, for every experiment or experiment-shaped artifact in this repository, what exists, what kind of evidence it produces, how to re-run its check, and what it does **not** show. It is the evidence registry and artifact contract requested in [#88](https://github.com/MSKazemi/robo-resilience-lab/issues/88) and part of the drift control in [#44](https://github.com/MSKazemi/robo-resilience-lab/issues/44). The experiment plan itself lives in the [experiment portfolio](EXPERIMENT-PORTFOLIO.md) and the roadmap in [ROADMAP-2026.md](ROADMAP-2026.md); this page does not replace either. Pinned versions are in the [version matrix](VERSION-MATRIX.md).
 
-> **Read this first.** This is an educational/research lab. Nothing below has controlled a robot, and **no entry reports a measured latency, throughput, GPU, accuracy or benchmark figure for ROS 2, DDS, Kubernetes or a model.** Where a number appears, it is a count of tests, or an output of a labelled SIMULATION or SYNTHETIC generator. The only entry with a *measured* run is the kind baseline, and it is one run on one host.
+> **Read this first.** This is an educational/research lab. Nothing below has controlled a robot, and **no entry reports a measured latency, throughput, GPU, accuracy or benchmark figure for ROS 2, DDS, Kubernetes or a model.** Where a number appears, it is a count of tests, or an output of a labelled SIMULATION or SYNTHETIC generator. The only entry with status `measured` is the kind baseline: single runs on one host, at the commits listed on its card. Card C also records one single-container run, without latency or throughput figures.
 
 ## Status vocabulary
 
@@ -19,18 +19,24 @@
 
 | Card | Experiment | Issues | Status | Where | Check |
 |---|---|---|---|---|---|
-| [A](#a-kind-baseline-ros-2-delivery-across-workers) | Kind baseline: ROS 2 delivery across workers (E02 baseline) | #14, #15, #16 | `measured` (once, one host) | `Makefile`, `kind/`, `docs/KIND-DEMO.md` | `make verify`: **not run for this page** |
+| [A](#a-kind-baseline-ros-2-delivery-across-workers) | Kind baseline: ROS 2 delivery across workers (E02 baseline) | #14, #15, #16 | `measured` (one host; single run per recorded commit) | `Makefile`, `kind/`, `docs/KIND-DEMO.md` | `make verify`: **not run for this page** |
 | [B](#b-e02-dds-resilience-under-impairment-offline-harness) | E02 DDS resilience under impairment | #48, #18 | `implemented-offline` (SYNTHETIC traces) | `experiments/e02-dds-resilience/` | `make e02-test` |
-| [C](#c-sequence-probe) | ROS 2 sequence probe | #52 | `implemented-offline` core; ROS adapters **not run** | `examples/ros2-sequence-probe/` | `make seqprobe-test` |
+| [C](#c-sequence-probe) | ROS 2 sequence probe | #52 | `implemented-offline` core; ROS adapters run once in one container | `examples/ros2-sequence-probe/` | `make seqprobe-test` |
 | [D](#d-edgecloud-inference-placement) | Edge/cloud inference placement | #85, #62 | `simulated` | `experiments/edge-cloud-placement/` | `make placement-test` |
 | [E](#e-lerobot-data-quality) | LeRobot data quality (E03 precursor) | #93, #92 | `implemented-offline` (SYNTHETIC episodes) | `examples/lerobot-data-quality/` | `make lerobot-dq-test` |
 | [F](#f-model-serving-fairness) | Model-serving fairness and cache placement (E07) | #107, #69, #87 | `simulated` | `experiments/model-serving-fairness/` | `make serving-test` |
 | [G](#g-agent-mobility-e08) | Agent mobility, mission-state handoff (E08) | #104, #110 | `simulated` (offline toy) | `docs/cloud-robotics/agent-mobility/`, `examples/cloud-robotics/agent-mobility/` | `make agent-mobility-test` |
 | [H](#h-observationaction-contract-and-mock-policy-e00) | Observation/action contract and MOCK policy (E00) | #55 | `implemented-offline` (simulated, non-actuating) | `examples/cloud-robotics/mock-policy/` | `python3 -m unittest discover -s examples/cloud-robotics/mock-policy/tests` |
+| [I](#i-run-manifest-and-metrics-contract) | Run manifest and metrics contract | #60 | `implemented-offline` (SYNTHETIC runs) | `examples/run-manifest/` | `make run-manifest-test` |
+| [J](#j-fail-closed-action-gate) | Fail-closed simulated action gate | #59 | `simulated` | `examples/cloud-robotics/action-gate/` | `make action-gate-test` |
+| [K](#k-synthetic-ros-2-fault-triage-casebook) | Synthetic ROS 2 DDS/QoS fault triage casebook (E01 precursor) | #84 | `implemented-offline` (SYNTHETIC cases; teaching baseline) | `examples/ros2-fault-triage-casebook/` | `make fault-triage-test` |
+| [L](#l-skill-proposal-review) | Skill proposal review and injection challenge | #86, #64 | `implemented-offline` (SYNTHETIC corpus; no model) | `examples/cloud-robotics/skill-proposal-review/` | `make skill-review-test` |
+| [M](#m-pod-recovery-measurement) | Pod-recovery measurement definitions and safe scripts | #45 | `implemented-offline` (fixtures; no live run) | `DataAnalysis/recovery_metrics.py`, `RH.py` | `make recovery-test` |
+| [N](#n-hugging-face-revision-pins) | Immutable Hugging Face revision pins and offline cache check | #58, #53 | `implemented-offline` (SYNTHETIC pins) | `examples/hf-revision-pins/` | `make hf-pins-test` |
 
-**How the checks were run.** On 2026-11-06 each command named on a card (and the `Makefile` targets above, which run the same `python3 -m unittest` commands) was run from the repository root with Python 3.12, the standard library only, no network and no cluster, and exited 0. Test counts change as tests are added, so they are not recorded here: run the command. Docker, kind and Kubernetes were not used.
+**How the checks were run.** On 2026-11-06 each command named on a card (and the `Makefile` targets above, which run the same `python3 -m unittest` commands) was run from the repository root with Python 3.12, the standard library only, no network and no cluster, and exited 0 (cards I to M on 2026-11-13). Card N was added on 2026-11-29: its command is part of the offline checks that GitHub Actions runs. Test counts change as tests are added, so they are not recorded here: run the command. Docker, kind and Kubernetes were not used.
 
-**Not in the registry yet (`planned`, no code):** E01 local-classifier incident triage (#74, #75, #84, #94), E04 zero-shot perception placement (#106), E06 SmolVLA simulation evaluation (#95), E09 energy/cost/quality frontier (#70). Their design is in the [experiment portfolio](EXPERIMENT-PORTFOLIO.md). E05 (action freshness versus continuity) has only the simulated precursor in card D.
+**Not in the registry yet (`planned`, no code):** E01 local-classifier incident triage (#74, #75, #94; card K is only a synthetic precursor and no classifier exists), E04 zero-shot perception placement (#106), E06 SmolVLA simulation evaluation (#95), E09 energy/cost/quality frontier (#70). Their design is in the [experiment portfolio](EXPERIMENT-PORTFOLIO.md). E05 (action freshness versus continuity) has only the simulated precursor in card D.
 
 ---
 
@@ -38,11 +44,12 @@
 
 | Field | Value |
 |---|---|
-| Status | `measured`: one run, one host, kindnetd CNI. Support state `cross-worker verified` for this profile only ([definitions](ROS2-KUBERNETES-DDS-GUIDE.md#support-states-and-evidence)) |
+| Status | `measured`: one host, kindnetd CNI, one run per recorded commit. Support state `cross-worker verified` for this profile only ([definitions](ROS2-KUBERNETES-DDS-GUIDE.md#support-states-and-evidence)) |
 | Where | `Makefile`, `kind/ros2k8s-demo.yaml`, `ROS2/jazzy/talker-listener.yaml`, `scripts/verify-ros2.sh`, [`docs/KIND-DEMO.md`](KIND-DEMO.md) |
 | Test command | `make demo`, then `make verify` (exit 0 only if pods are Ready, on different workers, and the listener's counter advances and matches the talker's own log); `make verify-negative` proves the check can fail |
 | Recorded evidence | Commit `862b026`, 2026-10-27, one host (12 logical CPUs, 31 GB RAM, Docker 29.9.2, kind v0.33.0, Kubernetes v1.37.0): `make demo` exit 0 (82 s warm), `make verify` exit 0, `make verify-negative` exit 0, as written in `docs/KIND-DEMO.md` |
-| Verified for this page | **Not re-run.** The numbers are quoted from that page. Its GitHub Actions workflow (`.github/workflows/kind-demo.yml`) had not been executed when the page was written; this page does not check GitHub for a run |
+| Later record | `main` at `e45de7a`, 2026-11-20, one host: `make verify` exit 0 and `make verify-negative` exit 0, with talker and listener on different workers ([run folder](../kind/runs/2026-11-20-main-e45de7a/README.md), raw output and manifest). The image was built by hand with two newer package pins; `make demo` itself was **not run** |
+| Verified for this page | **Not re-run.** Local numbers are quoted from the linked records. The GitHub Actions workflow (`.github/workflows/kind-demo.yml`) has completed successfully, for example [on 2026-11-28 for commit `9ab2924`](https://github.com/MSKazemi/robo-resilience-lab/actions/runs/46173384635) |
 | NOT claimed | Vagrant/kubeadm/Weave Net; any other CNI; a multi-machine cluster; arm64, macOS, Windows; QoS other than the demo defaults; behaviour on restart; any latency or throughput |
 | Negative results (recorded on that page) | Default Fast DDS multicast discovery delivered **0** messages on kindnetd, across two workers and also on one worker. A plain UDP probe showed unicast crossed workers and multicast to `239.255.0.1` timed out. A listener on `ROS_DOMAIN_ID=43` still heard the domain-42 talker through the shared Discovery Server, so domain IDs do not isolate clients of one server. With a very large open-files limit a talker was OOM-killed at a 256Mi limit; the cause was not established |
 | Related single-host evidence | Fourteen Docker-bridge discovery tests (Fast DDS server on/off, `ROS_DOMAIN_ID` mismatch, Cyclone with and without peers, static peers) are tabulated in the [DDS guide](ROS2-KUBERNETES-DDS-GUIDE.md). They are not Kubernetes evidence |
@@ -63,12 +70,13 @@
 
 | Field | Value |
 |---|---|
-| Status | `implemented-offline` for the `seqprobe/` core (message plan, payload format, tracker, offline analysis, synthetic fault simulation). The `rclpy` publisher/subscriber adapters are **NOT RUN** |
+| Status | `implemented-offline` for the `seqprobe/` core (message plan, payload format, tracker, offline analysis, synthetic fault simulation). The `rclpy` publisher/subscriber adapters were run **once, on one host, in one Jazzy container** (2026-11-20, issue #139); across containers, nodes or Kubernetes they are **NOT RUN** |
 | Where | [`examples/ros2-sequence-probe/`](../examples/ros2-sequence-probe/README.md). Complements, and does not replace, the `ros2_pulse` rate counters described in [`ROS2/jazzy/README.md`](../ROS2/jazzy/README.md) (issue #52) |
 | Test command | `python3 -m unittest discover -s examples/ros2-sequence-probe/tests -t examples/ros2-sequence-probe` |
 | Verified for this page | Tests exit 0. `python3 -m seqprobe simulate --count 20 --drop 5,6 --duplicate 9 --swap 12 --out FILE` printed "SYNTHETIC log: 44 events, completion=timeout, ok=False" (exit 0); `python3 -m seqprobe analyze FILE` reported 2 missing (range 5-6), 1 duplicate, 1 reordered and exited **1**, which is the documented exit code for "not ok" |
-| NOT claimed | Any DDS or Kubernetes delivery; any latency, jitter or throughput (the tool never subtracts send from receive time); that the adapters work (they were written without a ROS installation and only checked to import and to reject bad arguments); any Kubernetes manifest (none is included) |
-| Negative results / limits | Without `--expected-count` messages lost at the end of a run cannot be seen, so the verdict is never `ok`. Late subscriber start-up shows up as head loss, which the probe cannot attribute to a cause. The schema has no restart or fault-marker events. The `ByteMultiArray` handling and the `rclpy` calls are untested. Verified on Python 3.12 only |
+| Recorded container run | [2026-11-20 results](../examples/ros2-sequence-probe/RESULTS-2026-11-20-jazzy-container.md): both processes in one `docker run --network none` container, image built with two newer package pins. Clean `String` and `ByteMultiArray` runs received 40 of 40 messages (`analyze` exit 0); three deliberate process stops gave a not-ok verdict (`analyze` exit 1). Full logs are not committed, so this is not a run card and the card is not marked `measured` |
+| NOT claimed | Cross-container, cross-node or Kubernetes delivery; behaviour under network impairment; repeatability (each case ran once); any latency, jitter or throughput (the tool never subtracts send from receive time); any QoS, clock, rate or payload setting other than those in the results file; any Kubernetes manifest (none is included) |
+| Negative results / limits | Without `--expected-count` messages lost at the end of a run cannot be seen, so the verdict is never `ok`. Late subscriber start-up shows up as head loss, which the probe cannot attribute to a cause. The schema has no restart or fault-marker events. The container run found that a signal to the subscriber left no `stop` event; this was fixed in the same change (#145). Verified on Python 3.12 only |
 
 ## D. Edge/cloud inference placement
 
@@ -112,7 +120,7 @@
 | Where | Specification: [`docs/cloud-robotics/agent-mobility/`](cloud-robotics/agent-mobility/README.md) (schema, compatibility matrix, "what is not moved", fencing rules, failure-case catalogue). Code and fixtures: [`examples/cloud-robotics/agent-mobility/`](../examples/cloud-robotics/agent-mobility/README.md) (`mission_state.py`, `validate_bundle.py`, `handoff_sim.py`, `fixture_gen.py`, `fixtures/`, `tests/`) |
 | Test command | `python3 -m unittest discover -s examples/cloud-robotics/agent-mobility/tests -v` (the command in that directory's README). Also `python3 examples/cloud-robotics/agent-mobility/validate_bundle.py`, `... handoff_sim.py` and `... fixture_gen.py --check`; do not use `python3 -I`, which removes the script directory from the import path |
 | Verified for this page | Tests exit 0. `validate_bundle.py`, `handoff_sim.py` and `fixture_gen.py --check` each exited 0 |
-| NOT claimed | A process, container, model or actuation right moving between machines; any ROS 2, Kubernetes or cross-host handoff; any latency or success-rate figure (time is logical ticks, not milliseconds); authenticated transport (the digest is a plain SHA-256, not a signature); a durable coordinator. The design was written without assuming draft PR #109 is merged |
+| NOT claimed | A process, container, model or actuation right moving between machines; any ROS 2, Kubernetes or cross-host handoff; any latency or success-rate figure (time is logical ticks, not milliseconds); authenticated transport (the digest is a plain SHA-256, not a signature); a durable coordinator. The seven-phase study plan is in [scenario-lab/agent-mobility.md](scenario-lab/agent-mobility.md) |
 | Negative results / limits | The simulator is meant to **refuse** stale-epoch, replayed, expired, digest-mismatched and incompatible bundles; the fixture set includes cases such as `digest-mismatch`, `bundle-expired`, `bundle-from-future` and `action-units-mismatch`, each listed in the failure-case catalogue as a case that must be refused. Rejections are the tested behaviour, not a performance result. Passing tests validate a toy; they are not a research result |
 
 ## H. Observation/action contract and MOCK policy (E00)
@@ -127,6 +135,66 @@
 | Negative results / limits | Every typed rejection (`STALE_ACTION`, `DUPLICATE_SEQUENCE`, `OUT_OF_LIMITS`, `UNAUTHORIZED_SOURCE`, and others) has a positive and a negative test. The allow-list is empty by default, so all actions are rejected until one is configured |
 
 ---
+
+## I. Run manifest and metrics contract
+
+| Field | Value |
+|---|---|
+| Status | `implemented-offline`: a `run-manifest/v1` contract, a validator, a metrics registry and a summary generator, all on SYNTHETIC runs invented by a seeded generator |
+| Where | [`examples/run-manifest/`](../examples/run-manifest/README.md) (`METRICS.md` defines ten metrics with unit, clock scope and censoring rules) |
+| Test command | `make run-manifest-test`. Also `python3 examples/run-manifest/fixture_gen.py --check` and `python3 examples/run-manifest/rm_summary.py --check` |
+| NOT claimed | Any real measurement, power analysis, p95/p99 or interval for proportions. Validation checks shape and internal consistency and cannot know whether a recorded digest or clock statement is true. The IPv4 and credential checks are heuristics, not a secret scanner. Real benchmarking stays gated on #14, #15 and #16 |
+| Negative results / limits | With fewer than 3 independent runs the summary prints `n<3: no statistical claim` and no interval; runs with `data_kind` `measured` are refused. A cell with any censored run withholds its interval |
+
+## J. Fail-closed action gate
+
+| Field | Value |
+|---|---|
+| Status | `simulated`: a gate that decides ALLOW, HOLD or REJECT for a proposed simulated action, plus a deterministic logical-tick fault suite. No hardware, no ROS 2 |
+| Where | [`examples/cloud-robotics/action-gate/`](../examples/cloud-robotics/action-gate/README.md) (`THREAT-MODEL.md`, `reports/fault-suite.simulation.json`) |
+| Test command | `make action-gate-test`. Also `python3 examples/cloud-robotics/action-gate/run_fault_suite.py --check` and `python3 examples/cloud-robotics/action-gate/mutation_check.py` |
+| NOT claimed | Certification, hard real time, motor braking or a physical safe stop, authentication (`source_id` is a label), a real network (faults are scripted events) |
+| Negative results / limits | Every blocked command has a typed reason and `dispatched: false`. A labelled negative-control test shows that restarting from a fresh epoch store would accept a replay |
+
+## K. Synthetic ROS 2 fault triage casebook
+
+| Field | Value |
+|---|---|
+| Status | `implemented-offline`: 31 SYNTHETIC cases over a closed taxonomy, a rule-based baseline that abstains when evidence is thin, and an evaluator. Nothing was observed from ROS 2, DDS or Kubernetes |
+| Where | [`examples/ros2-fault-triage-casebook/`](../examples/ros2-fault-triage-casebook/README.md) |
+| Test command | `make fault-triage-test`. Also `python3 -m triage validate`, `python3 -m triage fixtures --check` and `python3 -m triage evaluate` from that directory |
+| NOT claimed | Accuracy, macro-F1 or any benchmark: the cases and the rules were written together, so the output is a regression check, and classes with fewer than 3 cases print `n/a (n<3)`. Rules that echo documented findings echo one recorded run on one CNI. Deadline, history-depth and subscriber-restart faults are not covered |
+| Negative results / limits | Includes no-fault and insufficient-evidence cases where the correct answer is to abstain, and prompt-injection log cases that must not change a label |
+
+## L. Skill proposal review
+
+| Field | Value |
+|---|---|
+| Status | `implemented-offline`: a closed catalogue of six typed SIMULATED skills, a strict fail-closed reviewer and a 148-case SYNTHETIC injection corpus. No model is called |
+| Where | [`examples/cloud-robotics/skill-proposal-review/`](../examples/cloud-robotics/skill-proposal-review/README.md) |
+| Test command | `make skill-review-test`. Also `python3 examples/cloud-robotics/skill-proposal-review/evaluate.py` and `build_corpus.py --check` |
+| NOT claimed | Any model or hosted-advisor comparison (the #86 benchmark is a written design only), an authorisation (an ACCEPT is not one) or a security guarantee: the corpus was written together with the reviewer, so results cover the enumerated cases only |
+| Negative results / limits | Unauthorized proposals must be rejected, benign look-alikes must be accepted (an over-blocking check), and an advisor opinion must not change a verdict |
+
+## M. Pod recovery measurement
+
+| Field | Value |
+|---|---|
+| Status | `implemented-offline`: measurement definitions and parsing in `recovery_metrics.py`, and `RH.py` / `rehealing.py` as dry-run-by-default scripts, exercised only with recorded or synthetic JSON and a fake clock |
+| Where | [`DataAnalysis/`](../DataAnalysis/README.md) (`recovery_metrics.py`, `RH.py`, `fixtures_recovery/`) |
+| Test command | `make recovery-test` (also runs under `pytest DataAnalysis`). Offline reproduction is in the README of that directory |
+| NOT claimed | A live run (none exists), ROS application recovery (that row is `not_measured` until a message probe exists, #14), or any historical result: the notebooks, dataset and historical CSV are unchanged. Fixture numbers are arithmetic on invented times |
+| Negative results / limits | Missing or ambiguous data fail with a typed error and never produce a duration; values are quantised to the poll interval; a second new pod with the same selector and owner makes the sample `ambiguous_match` |
+
+## N. Hugging Face revision pins
+
+| Field | Value |
+|---|---|
+| Status | `implemented-offline`: a pin-file format, a validator that rejects mutable references, a cache-path resolver and a sha256 cache checker. Every shipped repo id, revision and file is **SYNTHETIC** |
+| Where | [`examples/hf-revision-pins/`](../examples/hf-revision-pins/README.md) (issue #58, partly covered) |
+| Test command | `make hf-pins-test`. Also `python3 examples/hf-revision-pins/fixture_gen.py --check` |
+| NOT claimed | Any download, prefetch or model load; that a pinned commit exists on the Hub; any Kubernetes cache mount or offline lane in a cluster. The README records one hand-run compatibility check with `huggingface_hub` 1.33.0 that the tests do not repeat |
+| Negative results / limits | Branches, tags, pull-request refs and short or uppercase hashes are rejected with typed codes; an invalid pin file or internal error fails closed. The prefetch tool, online test and read-only cache manifests requested in #58 do not exist |
 
 ## Artifact contract and run card (issue #88)
 

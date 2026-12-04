@@ -27,7 +27,7 @@ Exit status: `0` all executed steps passed, `1` at least one step failed, `2` us
 |---|---|
 | `bash-syntax` | `bash -n` on every `*.sh` (nothing is executed) |
 | `unittest:tests` | the stdlib `unittest` files in `tests/`: `test_repo_guard.py`, `test_scan_secrets.py`, `test_offline_checks.py` |
-| `unittest:<dir>` | `python3 -m unittest discover` inside each of `examples/ros2-sequence-probe`, `examples/lerobot-data-quality`, `examples/cloud-robotics/agent-mobility`, `experiments/e02-dds-resilience`, `experiments/edge-cloud-placement`, `experiments/model-serving-fairness` (uses `<dir>/tests` if present, otherwise `<dir>`). `experiments/e02-dds-resilience` needs PyYAML and prints `SKIP ... NOT tested` if it is not installed; CI should install it explicitly |
+| `unittest:<dir>` | `python3 -m unittest discover` inside each of `examples/ros2-sequence-probe`, `examples/lerobot-data-quality`, `examples/cloud-robotics/agent-mobility`, `experiments/e02-dds-resilience`, `experiments/edge-cloud-placement`, `experiments/model-serving-fairness`, `examples/run-manifest`, `examples/cloud-robotics/action-gate`, `examples/ros2-fault-triage-casebook`, `examples/cloud-robotics/skill-proposal-review`, `examples/hf-revision-pins` (uses `<dir>/tests` if present, otherwise `<dir>`). `experiments/e02-dds-resilience` needs PyYAML and prints `SKIP ... NOT tested` if it is not installed; CI should install it explicitly |
 | `pytest:tests` | the older pytest suite in `tests/`, only if `pytest` is importable |
 | `yaml-parse` | every `*.yml` / `*.yaml` parses with PyYAML (multi-document files are fine) |
 | `markdown-links` | `python3 scripts/check-markdown-links.py` |

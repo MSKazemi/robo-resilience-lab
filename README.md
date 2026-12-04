@@ -5,19 +5,21 @@
 ![Vagrant](https://img.shields.io/badge/Vagrant-2.4.1-1868F2?logo=vagrant&logoColor=white)
 ![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)
 
-**Vagrant-Kubernetes-ROS2-Deployment** is an open-source **ROS 2 on Kubernetes** educational lab. It uses **Vagrant and VirtualBox** to provision a local three-node Kubernetes cluster, with examples for ROS 2 DDS communication, workload scaling, Prometheus/Grafana monitoring, and Python/Jupyter metrics analysis.
+**robo-resilience-lab** (formerly `Vagrant-Kubernetes-ROS2-Deployment`) is an open-source **ROS 2 on Kubernetes** educational lab. It uses **Vagrant and VirtualBox** to provision a local three-node Kubernetes cluster, with examples for ROS 2 DDS communication, workload scaling, Prometheus/Grafana monitoring, and Python/Jupyter metrics analysis.
 
 **Who it is for:** ROS 2 and robotics developers, cloud-native engineers, students, and researchers exploring containerized robotics without a paid cloud account. **Why use it:** infrastructure scripts, ROS 2 container examples, monitoring configuration, and historical sample metrics are in one repository.
 
-> **Compatibility and test status:** The **Vagrant/Kubernetes configuration and original root-level ROS manifests remain a historical ROS 2 Foxy / Kubernetes 1.29 / Weave Net lab**, **not a validated current-version or production deployment**. Foxy reached end of life in June 2023. The original Kubernetes workload manifests start `stress-ng`; the ROS 2 talker/listener example requires separate interactive commands and is **not** automatically launched by `vagrant up`. A **separate ROS 2 Jazzy / Ubuntu 24.04 container build and local message smoke test** now exist in [the Jazzy image guide](./ROS2/jazzy/README.md). This does **not** establish multi-node Kubernetes or DDS compatibility. Cross-worker integration remains tracked in [issue #14](https://github.com/MSKazemi/robo-resilience-lab/issues/14).
+> **Compatibility and test status:** The **Vagrant/Kubernetes configuration and original root-level ROS manifests remain a historical ROS 2 Foxy / Kubernetes 1.29 / Weave Net lab**, **not a validated current-version or production deployment**. Foxy reached end of life in June 2023. The original Kubernetes workload manifests start `stress-ng`; the ROS 2 talker/listener example requires separate interactive commands and is **not** automatically launched by `vagrant up`. A **separate ROS 2 Jazzy / Ubuntu 24.04 container build and local message smoke test** now exist in [the Jazzy image guide](./ROS2/jazzy/README.md). That image test does **not** establish multi-node Kubernetes or DDS compatibility. Separately, a [lightweight kind demo](./docs/KIND-DEMO.md) (`make demo`, then `make verify`) runs a Jazzy talker and listener on **two different workers** and checks that messages cross between them, using a Fast DDS Discovery Server ([recorded runs](./docs/EXPERIMENT-STATUS.md#a-kind-baseline-ros-2-delivery-across-workers)). This covers that kind setup only: **not** the Vagrant lab, other CNIs or multi-machine clusters. Maintained networking remains open in [issue #15](https://github.com/MSKazemi/robo-resilience-lab/issues/15).
 
 > **New proposed research expansion (not implemented):** [Cloud Robotics + AI/LLM Lab](./docs/cloud-robotics/README.md) adds an [18-scenario catalog](./docs/cloud-robotics/SCENARIO-CATALOG.md) for students and PhD researchers, [Hugging Face LeRobot integration](./docs/cloud-robotics/HUGGINGFACE-INTEGRATION.md), [bounded LLM/agentic robotics](./docs/cloud-robotics/AGENTIC-LLM-RESEARCH.md), [ethics/safety](./docs/cloud-robotics/ETHICS-SAFETY-AND-GOVERNANCE.md) and a [gated 12-month roadmap](./docs/cloud-robotics/ROADMAP-2026-2027.md). These are **designs, methods and open issues, not shipped robot AI features**. Existing two-worker ROS verification and maintained networking remain prerequisites.
 
-**Explore:** [Windows and macOS guide](./docs/WINDOWS-AND-MAC.md) · [Jazzy image build and test](./ROS2/jazzy/README.md) · [Requirements](#prerequisites) · [Legacy Vagrant setup](#quickstart) · [Legacy ROS 2 tutorial](./ROS2/README.md) · [DDS networking guide](./docs/ROS2-KUBERNETES-DDS-GUIDE.md) · [Monitoring](./MonitoringSystem/README.md) · [Metrics analysis](./DataAnalysis/README.md) · [Simulated obs/action contract (CPU-only)](./docs/OBSERVATION-ACTION-CONTRACT.md) · [Good first issues](https://github.com/MSKazemi/robo-resilience-lab/labels/good%20first%20issue)
+**Explore:** [Lightweight kind demo](./docs/KIND-DEMO.md) · [Windows and macOS guide](./docs/WINDOWS-AND-MAC.md) · [Jazzy image build and test](./ROS2/jazzy/README.md) · [Requirements](#prerequisites) · [Legacy Vagrant setup](#quickstart) · [Legacy ROS 2 tutorial](./ROS2/README.md) · [DDS networking guide](./docs/ROS2-KUBERNETES-DDS-GUIDE.md) · [Monitoring](./MonitoringSystem/README.md) · [Metrics analysis](./DataAnalysis/README.md) · [Simulated obs/action contract (CPU-only)](./docs/OBSERVATION-ACTION-CONTRACT.md) · [Jev cloud–edge decision research (proposal)](./docs/ai/jev/README.md) · [Good first issues](https://github.com/MSKazemi/robo-resilience-lab/labels/good%20first%20issue)
 
 **Website:** [ROS 2 Kubernetes Lab](https://mskazemi.com/robo-resilience-lab/) (live; HTTP 200 checked 2026-11-06) · [Technical field guide](https://mskazemi.com/robo-resilience-lab/docs/) · Source: [landing page](./site/index.html), [website setup and publication guide](./site/README.md), [visual identity](./site/BRAND.md).
 
 **Cloud–Edge Robotics research scenarios (proposed, not benchmarked):** [interactive scenario gallery](./site/scenarios/index.html) · [ROS 2 DDS/QoS fault triage](./site/scenarios/ros2-fault-triage.html) · [edge/cloud inference placement](./site/scenarios/edge-cloud-inference.html) · [agent skill review](./site/scenarios/robot-agent-safety.html) · [fair simulated robot scheduling](./site/scenarios/multi-robot-scheduling.html) · [no-results-yet evidence registry](./site/scenarios/results.html). Students and researchers can join [epic #83](https://github.com/MSKazemi/robo-resilience-lab/issues/83) and scoped issues #84–#89. These pages are synthetic educational illustrations; they do not run Jev, robots, or Kubernetes experiments.
+
+**Hugging Face RobotOps extension (proposed):** [S5 LeRobotDataset v3](./site/scenarios/hf-lerobot-dataset.html) · [S6 Jev vs HF open classifier](./site/scenarios/hf-jev-classifier.html) · [S7 SmolVLA/LIBERO](./site/scenarios/hf-smolvla-libero.html) · [S8 remote LeRobot policy inference](./site/scenarios/hf-robotics-remote-inference.html) · [HF capabilities and research guide](./docs/huggingface-robotops/README.md) · [Static Space source](./integrations/huggingface/spaces/robotops-research-explorer/) ([published copy](https://huggingface.co/spaces/mskazemi/robotops-research-explorer): static page, synthetic examples, no model). See [HF epic #92](https://github.com/MSKazemi/robo-resilience-lab/issues/92) and issues #93–#99. Data conversion, model results, hosted Jev, GPU evaluation and HF Space publication remain **unverified/not executed**.
 
 ![Historical terminal screenshot from the ROS 2 lab](./images/cmd.png)
 
@@ -234,16 +236,24 @@ These directories hold small, CPU-only, standard-library modules with unit tests
 
 | Module | What it is | Check |
 | --- | --- | --- |
-| [`examples/ros2-sequence-probe/`](examples/ros2-sequence-probe/README.md) | Sequence-ID probe that counts gaps, duplicates and reordering; the `rclpy` adapters are documented but not run | `make seqprobe-test` |
+| [`examples/ros2-sequence-probe/`](examples/ros2-sequence-probe/README.md) | Sequence-ID probe that counts gaps, duplicates and reordering; the `rclpy` adapters were [run once in one Jazzy container](examples/ros2-sequence-probe/RESULTS-2026-11-20-jazzy-container.md), not across containers or workers | `make seqprobe-test` |
 | [`experiments/e02-dds-resilience/`](experiments/e02-dds-resilience/README.md) | Scenario matrix and trace analysis on synthetic traces; no live results | `make e02-test` |
 | [`experiments/edge-cloud-placement/`](experiments/edge-cloud-placement/README.md) | Simulated local, remote and deadline-aware placement with a non-actuating sink | `make placement-test` |
 | [`experiments/model-serving-fairness/`](experiments/model-serving-fairness/README.md) | Simulated FIFO, EDF and fair scheduling with a model cache | `make serving-test` |
 | [`examples/lerobot-data-quality/`](examples/lerobot-data-quality/README.md) | Metadata contract and validator for synthetic episodes; no LeRobot conversion | `make lerobot-dq-test` |
 | [`examples/cloud-robotics/agent-mobility/`](examples/cloud-robotics/agent-mobility/README.md) | Mission-state handoff contract and simulator ([docs](docs/cloud-robotics/agent-mobility/README.md)) | `make agent-mobility-test` |
+| [`examples/run-manifest/`](examples/run-manifest/README.md) | Run-manifest contract, validator and synthetic summaries; no real data | `make run-manifest-test` |
+| [`examples/cloud-robotics/action-gate/`](examples/cloud-robotics/action-gate/README.md) | Fail-closed simulated action gate and deterministic fault suite | `make action-gate-test` |
+| [`examples/ros2-fault-triage-casebook/`](examples/ros2-fault-triage-casebook/README.md) | Synthetic DDS/QoS fault casebook with a rule baseline (a regression check, not accuracy) | `make fault-triage-test` |
+| [`examples/cloud-robotics/skill-proposal-review/`](examples/cloud-robotics/skill-proposal-review/README.md) | Typed simulated skills and a fail-closed proposal reviewer with an injection corpus | `make skill-review-test` |
+| [`examples/hf-revision-pins/`](examples/hf-revision-pins/README.md) | Pin format, validator and offline cache check for immutable Hugging Face revisions; synthetic pins, no download | `make hf-pins-test` |
+| [`DataAnalysis/recovery_metrics.py`](DataAnalysis/README.md) | Pod-recovery measurement definitions; `RH.py` is a dry run unless `--yes`; no live run | `make recovery-test` |
 
-`make offline-checks` runs all of them together with the Markdown link, site and secret checks.
+`make offline-checks` runs all of them together with the Markdown link, site and secret checks. To walk through six of them step by step, follow the [offline research modules tutorial](docs/tutorials/OFFLINE-RESEARCH-MODULES.md).
 
 ## Use Cases
+
+> **Emerging research (not implemented):** The [Jev + ROS 2 + Kubernetes decision-intelligence guide](./docs/ai/jev/README.md) proposes synthetic incident triage, advisory agent-skill screening and reproducible cloud/edge decision benchmarks. It is a documentation/research proposal, not a deployed Jev integration, a verified multi-node DDS test, or a robot controller. Start with [the hardware-free getting-started exercise](./docs/ai/jev/GETTING-STARTED.md).
 
 - **Study ROS 2 on Kubernetes locally** without cloud costs, on a sufficiently resourced workstation.
 - **Prototype and test** containerized robotics middleware and DDS communication patterns.
@@ -258,19 +268,19 @@ Yes, ROS 2 processes can run inside containers managed as Kubernetes pods. ROS 2
 
 ### How do I deploy ROS 2 on Kubernetes locally using Vagrant?
 
-Use the [historical Vagrant quickstart](#quickstart) to provision the local cluster, then follow the [ROS 2 tutorial](./ROS2/README.md). The default setup requires a powerful host, and a modern, lower-resource kind/k3d route is only [planned](https://github.com/MSKazemi/robo-resilience-lab/issues/16).
+Use the [historical Vagrant quickstart](#quickstart) to provision the local cluster, then follow the [ROS 2 tutorial](./ROS2/README.md). The default setup requires a powerful host. To use Docker instead of virtual machines, try the [lightweight kind demo](./docs/KIND-DEMO.md), a separate Jazzy setup that does not validate the Vagrant lab. Whether it fits an 8 to 12 GB machine has not been tested ([issue #16](https://github.com/MSKazemi/robo-resilience-lab/issues/16)).
 
 ### How does ROS 2 DDS discovery work between Kubernetes pods?
 
-DDS discovery depends on RMW, discovery mode, networking, and participant configuration. Default multicast discovery is not assured by every Kubernetes CNI, while explicit discovery options such as Fast DDS Discovery Server can avoid multicast discovery. See [ROS 2 DDS across Kubernetes pods](./docs/ROS2-KUBERNETES-DDS-GUIDE.md). **This checkout does not include a validated modern cross-worker discovery test.**
+DDS discovery depends on RMW, discovery mode, networking, and participant configuration. Default multicast discovery is not assured by every Kubernetes CNI, while explicit discovery options such as Fast DDS Discovery Server can avoid multicast discovery. See [ROS 2 DDS across Kubernetes pods](./docs/ROS2-KUBERNETES-DDS-GUIDE.md). In the recorded [kind demo](./docs/KIND-DEMO.md) tests on kindnetd, default multicast discovery delivered no messages, while a Fast DDS Discovery Server delivered them across two workers. `make verify` checks that setup only.
 
 ### Does this project already work with ROS 2 Jazzy or a current Kubernetes release?
 
-A **Jazzy/Ubuntu 24.04 container image recipe** is now available and checked by an image-local test (see [Jazzy guide](./ROS2/jazzy/README.md)). This is **not** proof of a modern Kubernetes lab: the Vagrant scripts still use **Kubernetes 1.29**, archived Weave Net, and old Foxy Kubernetes manifest references. See [modernization issue #7](https://github.com/MSKazemi/robo-resilience-lab/issues/7).
+A **Jazzy/Ubuntu 24.04 container image recipe** is available and checked by an image-local test (see [Jazzy guide](./ROS2/jazzy/README.md)). The [kind demo](./docs/KIND-DEMO.md) also runs its talker and listener across two workers, recorded on Kubernetes v1.37.0 on one host. Neither modernizes the Vagrant lab: its scripts still use **Kubernetes 1.29**, archived Weave Net, and old Foxy Kubernetes manifest references. See [modernization issue #7](https://github.com/MSKazemi/robo-resilience-lab/issues/7).
 
 ### Does `ros_dep_1.yaml` run ROS 2 talker and listener automatically?
 
-No. The manifest runs `stress-ng` as a CPU workload with an HPA. Running talker/listener requires separate manual commands (and verification), as explained in the [ROS 2 walkthrough](./ROS2/README.md). A tested automatic cross-worker demonstration is tracked in [issue #14](https://github.com/MSKazemi/robo-resilience-lab/issues/14).
+No. The manifest runs `stress-ng` as a CPU workload with an HPA. Running talker/listener requires separate manual commands (and verification), as explained in the [ROS 2 walkthrough](./ROS2/README.md). For a talker and listener that start by themselves on two different workers, use the separate [kind demo](./docs/KIND-DEMO.md).
 
 ### Can I use Prometheus and Grafana to study Kubernetes autoscaling?
 
@@ -305,6 +315,8 @@ Distributed under the Apache License 2.0. See [LICENSE](./LICENSE) for more info
 
 ## Contributing
 We welcome first-time contributors, educators, ROS 2 users and Kubernetes engineers. The easiest place to start is a labeled [good first issue](https://github.com/MSKazemi/robo-resilience-lab/labels/good%20first%20issue), or a scoped [help wanted issue](https://github.com/MSKazemi/robo-resilience-lab/labels/help%20wanted). Read the [contribution guide](./CONTRIBUTING.md) or the [Claude Code/Codex step-by-step guide](./docs/AI_ASSISTED_CONTRIBUTING.md) before claiming a task or opening a PR. Documentation and simple static-check contributions do not require VirtualBox or a running Kubernetes cluster. Thank you to everyone listed in [CONTRIBUTORS.md](./CONTRIBUTORS.md).
+
+Everyone taking part is expected to follow the [Code of Conduct](./CODE_OF_CONDUCT.md). Contributors are thanked in [CONTRIBUTORS.md](./CONTRIBUTORS.md), and security problems should be reported privately as described in [SECURITY.md](./SECURITY.md).
 
 ## Acknowledgments
 - Kubernetes

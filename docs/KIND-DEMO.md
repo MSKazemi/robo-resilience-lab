@@ -1,14 +1,14 @@
 # Lightweight kind demo: ROS 2 talker/listener across two Kubernetes workers
 
-**Scope:** an educational lab profile that runs a three-node Kubernetes cluster as Docker containers ([kind](https://kind.sigs.k8s.io/)), starts a ROS 2 Jazzy talker and listener **on two different workers**, and checks with a script that messages cross between them. It is not a production or safety-critical platform, and it does **not** replace or validate the historical [Vagrant/kubeadm cluster](../README.md). Issues: [#14](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/14) (self-starting, cross-worker demo) and [#16](https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment/issues/16) (lightweight profile).
+**Scope:** an educational lab profile that runs a three-node Kubernetes cluster as Docker containers ([kind](https://kind.sigs.k8s.io/)), starts a ROS 2 Jazzy talker and listener **on two different workers**, and checks with a script that messages cross between them. It is not a production or safety-critical platform, and it does **not** replace or validate the historical [Vagrant/kubeadm cluster](../README.md). Issues: [#14](https://github.com/MSKazemi/robo-resilience-lab/issues/14) (self-starting, cross-worker demo) and [#16](https://github.com/MSKazemi/robo-resilience-lab/issues/16) (lightweight profile).
 
 All numbers below were **measured once on one host** (see [Measured on this host](#measured-on-this-host)). They are not guarantees for other machines, and no claim is made about 8 GB hosts.
 
 ## Quick start
 
 ```bash
-git clone https://github.com/MSKazemi/Vagrant-Kubernetes-ROS2-Deployment.git
-cd Vagrant-Kubernetes-ROS2-Deployment
+git clone https://github.com/MSKazemi/robo-resilience-lab.git
+cd robo-resilience-lab
 make help      # prerequisites and targets
 make demo      # build the image, create the kind cluster, deploy discovery server + talker + listener
 make verify    # exit code 0 only if messages crossed between two different workers
@@ -145,11 +145,11 @@ This repository uses three states ([definitions](./ROS2-KUBERNETES-DDS-GUIDE.md#
 |---|---|
 | `legacy` | Vagrant profile (Ubuntu 22.04, Kubernetes 1.29, Weave Net) and the Foxy stress-ng manifests |
 | `container tested` | The Jazzy image checked inside a single container by CI |
-| `cross-worker verified` | **Only this kind profile on kindnetd**, as recorded above: commit `862b026`, 2026-10-27, `make demo && make verify` (exit 0) on one host. It does not extend to other CNIs, other clusters, the Vagrant profile or other hosts. |
+| `cross-worker verified` | **Only this kind profile on kindnetd**, as recorded above: commit `862b026`, 2026-10-27, `make demo && make verify` (exit 0) on one host. A later recorded run on `main` at `e45de7a` (2026-11-20, one host, `make verify` and `make verify-negative` exit 0; the image was built by hand with two newer package pins, so `make demo` itself was not run) is in [`kind/runs/2026-11-20-main-e45de7a/`](../kind/runs/2026-11-20-main-e45de7a/README.md). It does not extend to other CNIs, other clusters or the Vagrant profile. |
 
 ## CI
 
-[`.github/workflows/kind-demo.yml`](../.github/workflows/kind-demo.yml) runs `make demo`, `make verify`, `make verify-negative` and `make clean` on `ubuntu-24.04` for pull requests that touch the relevant paths, and on manual dispatch. It pins `actions/checkout` to a commit SHA, installs checksum-verified kind and kubectl binaries, and uses `contents: read` permissions. **This workflow has not been executed yet** (it could not be run in the environment where it was written); treat the first GitHub run as the first real test.
+[`.github/workflows/kind-demo.yml`](../.github/workflows/kind-demo.yml) runs `make demo`, `make verify`, `make verify-negative` and `make clean` on `ubuntu-24.04` for pull requests that touch the relevant paths, and on manual dispatch. It pins `actions/checkout` to a commit SHA, installs checksum-verified kind and kubectl binaries, and uses `contents: read` permissions. It has completed successfully on GitHub, for example [on 2026-11-28 for commit `9ab2924`](https://github.com/MSKazemi/robo-resilience-lab/actions/runs/46173384635). A passing run shows the demo worked on a single GitHub-hosted runner at that commit, nothing more.
 
 ## Limits
 

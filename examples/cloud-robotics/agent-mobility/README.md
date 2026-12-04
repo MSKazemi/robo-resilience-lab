@@ -55,6 +55,6 @@ Fixtures are fictional: made-up IDs (`cloud-01`, `edge-01`, `wp-01`, ...), logic
 * A passing test suite is software validation of this toy. It is not a research result and must not be entered in any results registry.
 * Never wire this code to `/cmd_vel`, a motor controller or live hardware.
 
-## Reconciliation with the E08 toy (draft PR #109)
+## Relationship to the research plan
 
-This folder uses non-overlapping paths and does not edit or import `experiments/e08-task-handoff/`. Terminology maps as described in the [docs README](../../../docs/cloud-robotics/agent-mobility/README.md#relationship-to-the-e08-toy-and-the-seven-phase-study). The two toys intentionally have different schema identifiers (`mission-state/v1` here, `e08-synthetic-mission-v0.1` there) and are not interchangeable.
+Hypotheses and phase gates are in the [seven-phase research plan](../../../docs/scenario-lab/agent-mobility.md). Terminology maps as described in the [docs README](../../../docs/cloud-robotics/agent-mobility/README.md#relationship-to-the-seven-phase-study).
