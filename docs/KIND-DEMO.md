@@ -145,7 +145,7 @@ This repository uses three states ([definitions](./ROS2-KUBERNETES-DDS-GUIDE.md#
 |---|---|
 | `legacy` | Vagrant profile (Ubuntu 22.04, Kubernetes 1.29, Weave Net) and the Foxy stress-ng manifests |
 | `container tested` | The Jazzy image checked inside a single container by CI |
-| `cross-worker verified` | **Only this kind profile on kindnetd**, as recorded above: commit `862b026`, 2026-10-27, `make demo && make verify` (exit 0) on one host. A later recorded run on `main` at `e45de7a` (2026-11-20, one host, `make verify` and `make verify-negative` exit 0; the image was built by hand with two newer package pins, so `make demo` itself was not run) is in [`kind/runs/2026-11-20-main-e45de7a/`](../kind/runs/2026-11-20-main-e45de7a/README.md). It does not extend to other CNIs, other clusters or the Vagrant profile. |
+| `cross-worker verified` | **Only this kind profile on kindnetd**, as recorded above: commit `862b026`, 2026-10-27, `make demo && make verify` (exit 0) on one host. A later recorded run on `main` at `e45de7a` (2026-11-20, one host, `make verify` and `make verify-negative` exit 0; the image was built by hand with two newer package pins, so `make demo` itself was not run) is in [`kind/runs/2026-11-20-main-e45de7a/`](../kind/runs/2026-11-20-main-e45de7a/README.md). A further run on `main` at `9802366` (2026-12-04, one host, unchanged `make demo`, `make verify` and `make verify-negative` exit 0) is in [`kind/runs/2026-12-04-main-9802366/`](../kind/runs/2026-12-04-main-9802366/README.md). None of this extends to other CNIs, other clusters or the Vagrant profile. |
 
 ## CI
 

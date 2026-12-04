@@ -1,0 +1,85 @@
+== 1/5 build ros2k8s-demo-ros:local from ROS2/Dockerfile (local only, never pushed)
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.26kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.9s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/ros:jazzy-ros-base-noble@sha256:8eed0a4669bbf43ee331878a4c39bd8ebddea8e3312a58b4fae8edb14526b617
+#4 DONE 0.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B 0.0s done
+#5 DONE 0.0s
+
+#6 [1/3] FROM docker.io/library/ros:jazzy-ros-base-noble@sha256:8eed0a4669bbf43ee331878a4c39bd8ebddea8e3312a58b4fae8edb14526b617
+#6 resolve docker.io/library/ros:jazzy-ros-base-noble@sha256:8eed0a4669bbf43ee331878a4c39bd8ebddea8e3312a58b4fae8edb14526b617 0.1s done
+#6 DONE 0.1s
+
+#7 [2/3] RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends       "ros-jazzy-demo-nodes-cpp=0.33.11-1noble.20261105.092654"       "stress-ng=0.17.06-1build1"       "ros-jazzy-ros2-pulse=0.7.0-1noble.20261105.090619"       "python3-venv=3.12.3-0ubuntu2.1";     rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [3/3] RUN set -eux;     python3 -m venv /opt/pulse-export;     printf 'ros2-pulse-top==%s --hash=sha256:%s\n'       "0.6.1" "3a5cf388e836029fd82d416d4f81c348f0371a2c7e9a8e4e279607448610075a" > /tmp/pulse-export.txt;     /opt/pulse-export/bin/pip install --no-cache-dir --disable-pip-version-check       --no-deps --only-binary :all: --require-hashes -r /tmp/pulse-export.txt;     rm /tmp/pulse-export.txt /opt/pulse-export/bin/pulse-top;     /opt/pulse-export/bin/pulse-export --help > /dev/null
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers 0.0s done
+#9 exporting manifest sha256:299730c85b01855001ac0c7e67af89c68bf5e277c4b312865da070fe9e77ee03 done
+#9 exporting config sha256:a9005bd01c66e827114ce34d96f69b1c9c7a464a2c49655e4bcb9f6408a8ae0e done
+#9 exporting attestation manifest sha256:b889029c52226320e3b8593220e9961eebd25f0a1001ac2850ca6a7384f377f3 0.0s done
+#9 exporting manifest list sha256:ce5702764d8a821de7bade3d0d3fb78e5ee4f6f5741bd33945505a00d8f64441 0.0s done
+#9 naming to docker.io/library/ros2k8s-demo-ros:local done
+#9 unpacking to docker.io/library/ros2k8s-demo-ros:local 0.0s done
+#9 DONE 0.2s
+== 2/5 create kind cluster ros2k8s-demo (1 control plane + 2 workers)
+Creating cluster "ros2k8s-demo" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦 📦 📦   ...
+ ✓ Preparing nodes 📦 📦 📦
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Joining worker nodes 🚜  ...
+ ✓ Joining worker nodes 🚜
+ • Waiting ≤ 2m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 2m0s for control-plane = Ready ⏳
+ • Ready after 8s 💚
+Set kubectl context to "kind-ros2k8s-demo"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-ros2k8s-demo
+
+Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
+== 3/5 load ros2k8s-demo-ros:local into the two worker nodes
+Image: "ros2k8s-demo-ros:local" with ID "sha256:ce5702764d8a821de7bade3d0d3fb78e5ee4f6f5741bd33945505a00d8f64441" not yet present on node "ros2k8s-demo-worker", loading...
+Image: "ros2k8s-demo-ros:local" with ID "sha256:ce5702764d8a821de7bade3d0d3fb78e5ee4f6f5741bd33945505a00d8f64441" not yet present on node "ros2k8s-demo-worker2", loading...
+== 4/5 deploy ROS2/jazzy/talker-listener.yaml
+namespace/ros created
+configmap/ros2-dds-config created
+service/discovery-server created
+deployment.apps/discovery-server created
+deployment.apps/talker created
+deployment.apps/listener created
+== 5/5 wait for rollouts
+Waiting for deployment "discovery-server" rollout to finish: 0 of 1 updated replicas are available...
+deployment "discovery-server" successfully rolled out
+deployment "talker" successfully rolled out
+deployment "listener" successfully rolled out
+NAME                                READY   STATUS    RESTARTS   AGE   IP           NODE                   NOMINATED NODE   READINESS GATES
+discovery-server-79d9cd87bb-546zz   1/1     Running   0          9s    10.244.2.3   ros2k8s-demo-worker    <none>           <none>
+listener-6789f67db8-6b4lr           1/1     Running   0          9s    10.244.1.2   ros2k8s-demo-worker2   <none>           <none>
+talker-79db666498-z7s84             1/1     Running   0          9s    10.244.2.2   ros2k8s-demo-worker    <none>           <none>
+demo ready in 137 s. Next: make verify
