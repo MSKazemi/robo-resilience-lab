@@ -14,7 +14,7 @@
 #   * LAB ONLY exception: Metrics Server does not verify kubelet certificates.
 #
 # Run from start to finish on a one-node kind cluster (Kubernetes 1.29.14) on
-# 2026-12-04, not on the Vagrant lab; see "Verification status" in
+# 2026-12-05, not on the Vagrant lab; see "Verification status" in
 # MonitoringSystem/README.md.
 set -euo pipefail
 
@@ -28,20 +28,23 @@ KPS_CHART_VERSION="${KPS_CHART_VERSION:-92.16.1}"
 echo "Installing monitoring tools"
 
 # Install Metrics Server
-# NOTE: `latest` is unpinned; pin a version compatible with the cluster minor when known.
+# Pinned below the newest release on purpose: the project's compatibility matrix
+# lists 0.7.x for Kubernetes 1.27+, while 0.8.x needs 1.31+ and 0.9.x needs 1.34+.
+# The lab runs Kubernetes 1.29. Raise this pin together with the cluster version.
 # LAB ONLY: --kubelet-insecure-tls makes Metrics Server skip verification of the
 # kubelet serving certificate. kubeadm gives kubelets self-signed certificates by
 # default, so without this flag Metrics Server does not become ready. Traffic is
 # still encrypted, but Metrics Server cannot tell whether it reached the real
 # kubelet. Do not copy this to a shared or production cluster; use signed kubelet
 # serving certificates there.
-echo "Installing Metrics Server (lab only: kubelet certificate checks are skipped)"
+METRICS_SERVER_VERSION="${METRICS_SERVER_VERSION:-v0.7.2}"
+echo "Installing Metrics Server $METRICS_SERVER_VERSION (lab only: kubelet certificate checks are skipped)"
 metrics_dir="$(mktemp -d)"
-cat > "$metrics_dir/kustomization.yaml" <<'METRICS_KUSTOMIZE'
+cat > "$metrics_dir/kustomization.yaml" <<METRICS_KUSTOMIZE
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+  - https://github.com/kubernetes-sigs/metrics-server/releases/download/$METRICS_SERVER_VERSION/components.yaml
 patches:
   - target:
       kind: Deployment
