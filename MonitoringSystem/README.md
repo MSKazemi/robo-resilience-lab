@@ -36,9 +36,11 @@ This project uses Vagrant alongside bash scripts to automate the creation and co
 
 ### Metrics Server
 
-The Metrics Server is a source of CPU and memory metrics for nodes and pods, used by `kubectl top` and by Kubernetes autoscaling. `monitoring.sh` installs the latest release from the official GitHub repository with `kubectl apply -k`, adding one argument, `--kubelet-insecure-tls`.
+The Metrics Server is a source of CPU and memory metrics for nodes and pods, used by `kubectl top` and by Kubernetes autoscaling. `monitoring.sh` installs release **v0.7.2** from the official GitHub repository with `kubectl apply -k`, adding one argument, `--kubelet-insecure-tls`.
 
-> **Lab only: kubelet certificates are not verified.** kubeadm gives each kubelet a self-signed serving certificate by default, and without this argument Metrics Server did not become ready in the [2026-12-04 test](#verification-status). With it, traffic to the kubelet is still encrypted, but Metrics Server cannot tell whether it reached the real kubelet. Do not use this setting on a shared or production cluster; set up [signed kubelet serving certificates](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/#kubelet-serving-certs) there.
+v0.7.2 is deliberately not the newest release. The project's [compatibility matrix](https://github.com/kubernetes-sigs/metrics-server#compatibility-matrix) lists 0.7.x for Kubernetes 1.27 and newer, 0.8.x for 1.31 and newer and 0.9.x for 1.34 and newer (read on 2026-12-05), and this lab runs 1.29. Raise the pin together with the cluster version; `METRICS_SERVER_VERSION` overrides it.
+
+> **Lab only: kubelet certificates are not verified.** kubeadm gives each kubelet a self-signed serving certificate by default, and without this argument Metrics Server (v0.9.1) did not become ready in the [2026-12-04 test](#verification-status). With it, traffic to the kubelet is still encrypted, but Metrics Server cannot tell whether it reached the real kubelet. Do not use this setting on a shared or production cluster; set up [signed kubelet serving certificates](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/#kubelet-serving-certs) there.
 
 To install it by hand, run the "Install Metrics Server" section of [`monitoring.sh`](./monitoring.sh) inside the `controlplane` VM.
 
@@ -279,6 +281,14 @@ Not run in that test: the Vagrant cluster, the SSH tunnel, `monitoring.sh` as a 
 - 14 of 19 Prometheus targets were up. Down: kube-controller-manager, kube-etcd, kube-proxy, kube-scheduler, and the custom job `mohsen-app` (`192.168.56.10:8744`), which this script does not deploy.
 
 Not run: the Vagrant cluster, Weave Net, worker nodes, and the SSH tunnel.
+
+**Metrics Server pinned to v0.7.2, whole script run on 2026-12-05**, same one-node kind 1.29.14 method as the entry above, on a fresh cluster:
+
+- `monitoring.sh` exited 0 (384 s, images downloaded during the run) and a second run exited 0 (29 s) without replacing the Metrics Server pod.
+- Metrics Server v0.7.2 became ready, `kubectl top` returned node and pod values, and a temporary HorizontalPodAutoscaler read CPU use.
+- Prometheus and Grafana health checks returned 200, three PersistentVolumeClaims were `Bound`, no pod restarted, and the same 14 of 19 Prometheus targets were up.
+
+Not run: the Vagrant cluster, Weave Net, worker nodes, the SSH tunnel, and replacing an installed v0.9.1 with v0.7.2.
 
 **kube-prometheus-stack chart (earlier run).** What was actually run (Helm v4.3.1, kubeconform v0.8.0, kind v0.33.0 with Kubernetes 1.37 node image, chart `prometheus-community/kube-prometheus-stack` **92.16.1**, app v0.94.2):
 
