@@ -288,7 +288,17 @@ Not run: the Vagrant cluster, Weave Net, worker nodes, and the SSH tunnel.
 - Metrics Server v0.7.2 became ready, `kubectl top` returned node and pod values, and a temporary HorizontalPodAutoscaler read CPU use.
 - Prometheus and Grafana health checks returned 200, three PersistentVolumeClaims were `Bound`, no pod restarted, and the same 14 of 19 Prometheus targets were up.
 
-Not run: the Vagrant cluster, Weave Net, worker nodes, the SSH tunnel, and replacing an installed v0.9.1 with v0.7.2.
+Not run in that test: the Vagrant cluster, Weave Net, worker nodes (see the next entry), the SSH tunnel, and replacing an installed v0.9.1 with v0.7.2.
+
+**Three-node cluster, whole script run on 2026-12-06 (UTC)** on `main` at `1dc24a0`, with kind v0.33.0 and `kindest/node:v1.29.14`: one control-plane node (labelled `kubernetes.io/hostname=controlplane`, taint removed, as in the lab) and two worker nodes, all running before the script started:
+
+- `monitoring.sh` exited 0 (378 s, images downloaded during the run) and a second run exited 0 (43 s) without replacing the Metrics Server pod.
+- `kubectl top nodes` listed all three nodes, `kubectl top pods -A` returned 23 rows, and a temporary HorizontalPodAutoscaler read CPU use. Metrics Server logged no errors.
+- The Prometheus operator, kube-state-metrics and node exporters ran on the worker nodes; Prometheus, Grafana and Alertmanager ran on the control-plane node, where the volumes live. No pod restarted and all three PersistentVolumeClaims were `Bound`.
+- Prometheus `/-/ready` and Grafana `/api/health` returned 200 through the NodePorts of both the control-plane node and a worker.
+- 22 of 29 Prometheus targets were up (all three node exporters and all nine kubelet endpoints). Down: kube-controller-manager, kube-etcd, kube-scheduler, kube-proxy on each of the three nodes, and the custom job `mohsen-app`.
+
+Not run: the Vagrant cluster, Weave Net, the SSH tunnel, and the lab's real order, in which `monitoring.sh` runs before the worker nodes join. Nodes here were created by kind, not joined with kubeadm.
 
 **kube-prometheus-stack chart (earlier run).** What was actually run (Helm v4.3.1, kubeconform v0.8.0, kind v0.33.0 with Kubernetes 1.37 node image, chart `prometheus-community/kube-prometheus-stack` **92.16.1**, app v0.94.2):
 
